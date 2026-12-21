@@ -559,7 +559,7 @@
     }
 
     // Пасхалка 1: 5 кликов по снежинке в логотипе запускают снегопад
-    let snowClicks = 0;
+        let snowClicks = 0;
     function snowSecret() {
       const icon = document.getElementById('snow-icon');
       icon.classList.remove('snow-spin');
@@ -567,18 +567,10 @@
       icon.classList.add('snow-spin');
       snowClicks++;
       if (snowClicks === 5) {
-        alert('❄️ Секретный режим frozenOS разблокирован! Снегопад активирован.');
-        setInterval(() => {
-          const f = document.createElement('div');
-          f.innerText = '❄️';
-          f.style.cssText = 'position:fixed;top:-20px;left:' + Math.random()*100 + 'vw;font-size:' + (10+Math.random()*14) + 'px;opacity:0.7;pointer-events:none;z-index:9999;transition:transform 5s linear, top 5s linear;';
-          document.body.appendChild(f);
-          setTimeout(() => { f.style.top = '105vh'; f.style.transform = 'rotate(360deg)'; }, 50);
-          setTimeout(() => f.remove(), 5100);
-        }, 250);
+        alert('❄️ Пасхалка разблокирована!\n\nПопробуй ввести эти секретные команды в живом терминале ниже:\n• sudo rm -rf /\n• arch\n• coffee');
+        snowClicks = 0;
       }
     }
-
     // Пасхалка 2: Секретные команды в терминале
     const origExec = window.execCmd;
     window.execCmd = function(raw) {
