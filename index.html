@@ -158,10 +158,39 @@
     .chip:hover { background: #38bdf8; color: #090d16; }
         .btn-tg { background: #229ED9; color: #fff; }
     .btn-tg:hover { background: #38bdf8; color: #090d16; }
+        .theme-sel { background: #111827; color: #38bdf8; border: 1px solid #334155; border-radius: 8px; padding: 4px 10px; font-size: 0.85rem; font-weight: 600; cursor: pointer; outline: none; }
+    .theme-sel:hover { border-color: #38bdf8; }
+    body.t-cyber { --accent: #e879f9; }
+    body.t-cyber::before { background: radial-gradient(circle at 25% 25%, rgba(217, 70, 239, 0.32), transparent 45%), radial-gradient(circle at 75% 75%, rgba(6, 182, 212, 0.28), transparent 45%); }
+    body.t-matrix::before { background: radial-gradient(circle at 30% 30%, rgba(16, 185, 129, 0.3), transparent 45%), radial-gradient(circle at 70% 70%, rgba(5, 150, 105, 0.25), transparent 45%); }
+    body.t-sunset::before { background: radial-gradient(circle at 25% 25%, rgba(249, 115, 22, 0.3), transparent 45%), radial-gradient(circle at 75% 75%, rgba(225, 29, 72, 0.28), transparent 45%); }
+    body.t-cyber .logo span, body.t-cyber h2, body.t-cyber .prompt { color: #e879f9; }
+    body.t-matrix .logo span, body.t-matrix h2, body.t-matrix .prompt { color: #34d399; }
+    body.t-sunset .logo span, body.t-sunset h2, body.t-sunset .prompt { color: #fb923c; }
+    @keyframes spinSnow { 0% { transform: rotate(0deg) scale(1); } 50% { transform: rotate(180deg) scale(1.35); } 100% { transform: rotate(360deg) scale(1); } }
+    .snow-spin { display: inline-block; animation: spinSnow 0.8s ease; }
 </style>
 </head>
 <body>
   <header>
+    <div class="wrap nav">
+      <div class="logo" style="cursor: pointer;" onclick="snowSecret()" title="Нажми 5 раз..."><span id="snow-icon" style="color:inherit;">❄️</span> frozenOS <span>NEXT</span></div>
+      <div style="display: flex; align-items: center; gap: 10px;">
+        <div class="links">
+          <a href="#de">Окружения</a>
+          <a href="#soft">Состав</a>
+          <a href="#specs">Характеристики</a>
+          <a href="#dl">Скачать</a>
+        </div>
+        <select id="theme-sel" class="theme-sel" onchange="setTheme(this.value)" title="Выбор темы">
+          <option value="">❄️ Арктика</option>
+          <option value="t-cyber">🔮 Киберпанк</option>
+          <option value="t-matrix">🧪 Матрица</option>
+          <option value="t-sunset">🌅 Закат</option>
+        </select>
+        <button id="lang-btn" onclick="toggleLang()" style="padding: 4px 10px; font-weight: 700; color: #38bdf8; border-color: #38bdf8;">EN</button>
+      </div>
+    </div>
     <div class="wrap nav">
       <div class="logo">❄️ frozenOS <span>NEXT</span></div>
       <div class="links">
@@ -529,5 +558,68 @@
         };
       })();
     </script>
+    <script>
+    function setTheme(t) {
+      document.body.classList.remove('t-cyber', 't-matrix', 't-sunset');
+      if (t) document.body.classList.add(t);
+      localStorage.setItem('fos-theme', t);
+    }
+    const savedTheme = localStorage.getItem('fos-theme');
+    if (savedTheme) {
+      setTheme(savedTheme);
+      const sel = document.getElementById('theme-sel');
+      if (sel) sel.value = savedTheme;
+    }
+
+    // Пасхалка 1: 5 кликов по снежинке в логотипе запускают снегопад
+    let snowClicks = 0;
+    function snowSecret() {
+      const icon = document.getElementById('snow-icon');
+      icon.classList.remove('snow-spin');
+      void icon.offsetWidth;
+      icon.classList.add('snow-spin');
+      snowClicks++;
+      if (snowClicks === 5) {
+        alert('❄️ Секретный режим frozenOS разблокирован! Снегопад активирован.');
+        setInterval(() => {
+          const f = document.createElement('div');
+          f.innerText = '❄️';
+          f.style.cssText = 'position:fixed;top:-20px;left:' + Math.random()*100 + 'vw;font-size:' + (10+Math.random()*14) + 'px;opacity:0.7;pointer-events:none;z-index:9999;transition:transform 5s linear, top 5s linear;';
+          document.body.appendChild(f);
+          setTimeout(() => { f.style.top = '105vh'; f.style.transform = 'rotate(360deg)'; }, 50);
+          setTimeout(() => f.remove(), 5100);
+        }, 250);
+      }
+    }
+
+    // Пасхалка 2: Секретные команды в терминале
+    const origExec = window.execCmd;
+    window.execCmd = function(raw) {
+      const c = String(raw || '').trim().toLowerCase();
+      const secrets = {
+        "sudo rm -rf /": "⚠️ Попытка самоуничтожения заблокирована! Ядро frozenOS NEXT защищено от шаловливых рук 😎",
+        "arch": "I use Arch btw... шутка, здесь Ubuntu 26.04 LTS и Fedora Silverblue! ❄️",
+        "coffee": "☕ Завариваю виртуальный эспрессо для @ultimatechara... Готово! Можно собирать новый ISO."
+      };
+      if (secrets[c]) {
+        const out = document.getElementById('term-out');
+        const inputRow = out.querySelector('.term-input-row');
+        const inp = document.getElementById('term-in');
+        const eLine = document.createElement('div');
+        eLine.className = 'term-line';
+        eLine.innerHTML = '<span class="prompt">user@frozenos:~$</span> ' + raw;
+        out.insertBefore(eLine, inputRow);
+        const rLine = document.createElement('div');
+        rLine.className = 'term-line';
+        rLine.style.color = '#fbbf24';
+        rLine.innerText = secrets[c];
+        out.insertBefore(rLine, inputRow);
+        if (inp) inp.value = '';
+        out.scrollTop = out.scrollHeight;
+        return;
+      }
+      if (origExec) origExec(raw);
+    };
+  </script>
 </body>
 </html>
