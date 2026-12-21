@@ -17,7 +17,7 @@ elif command -v apt &>/dev/null; then
     OS_TYPE="ubuntu"
     echo -e "Обнаружена редакция: ${GREEN}Ubuntu 26.04 LTS${NC}"
 else
-    echo -e "${YELLOW}Неизвестная система. Будут использованы только универсальные Flatpak-пакеты.${NC}"
+    echo -e "${YELLOW}Неизвестная система. Будут использованы только Flatpak-пакеты.${NC}"
     OS_TYPE="unknown"
 fi
 
@@ -33,14 +33,16 @@ install_flatpak() {
 echo ""
 echo "Выберите, что установить (введите номера через пробел, например: 1 2 4, или 'all' для всего):"
 echo "  1) 🎮 Steam (Игровой клиент)"
-echo "  2) 💬 Discord / Vesktop (Голосовой и текстовый чат)"
-echo "  3) 🎥 OBS Studio (Запись экрана и стриминг)"
-echo "  4) 🎬 VLC Media Player (Всеядный видеоплеер)"
-echo "  5) 🎨 GIMP + Krita (Графические редакторы)"
-echo "  6) 📦 Базовое обновление системы (apt / rpm-ostree)"
+echo "  2) 💬 Vesktop / Discord (Чат с рабочим захватом звука в Wayland)"
+echo "  3) ✈️  Telegram Desktop"
+echo "  4) 🎥 OBS Studio (Запись экрана и стриминг)"
+echo "  5) 🎬 VLC Media Player (Всеядный видеоплеер)"
+echo "  6) 🎨 GIMP + Krita (Графические редакторы)"
+echo "  7) 📦 Обновление системы (apt / rpm-ostree)"
 echo "  0) Выход"
 echo ""
-read -rp "Ваш выбор: " CHOICES
+
+read -rp "Ваш выбор: " CHOICES < /dev/tty
 
 if [[ "$CHOICES" == "0" || -z "$CHOICES" ]]; then
     echo "Выход без изменений."
@@ -48,28 +50,21 @@ if [[ "$CHOICES" == "0" || -z "$CHOICES" ]]; then
 fi
 
 if [[ "$CHOICES" == "all" ]]; then
-    CHOICES="1 2 3 4 5 6"
+    CHOICES="1 2 3 4 5 6 7"
 fi
 
 for item in $CHOICES; do
     case $item in
-        1)
-            install_flatpak "Steam" "com.valvesoftware.Steam"
-            ;;
-        2)
-            install_flatpak "Vesktop (Discord с рабочим захватом звука в Wayland)" "dev.vencord.Vesktop"
-            ;;
-        3)
-            install_flatpak "OBS Studio" "com.obsproject.Studio"
-            ;;
-        4)
-            install_flatpak "VLC" "org.videolan.VLC"
-            ;;
-        5)
+        1) install_flatpak "Steam" "com.valvesoftware.Steam" ;;
+        2) install_flatpak "Vesktop" "dev.vencord.Vesktop" ;;
+        3) install_flatpak "Telegram Desktop" "org.telegram.desktop" ;;
+        4) install_flatpak "OBS Studio" "com.obsproject.Studio" ;;
+        5) install_flatpak "VLC" "org.videolan.VLC" ;;
+        6)
             install_flatpak "GIMP" "org.gimp.GIMP"
             install_flatpak "Krita" "org.kde.krita"
             ;;
-        6)
+        7)
             echo -e "${CYAN}--> Обновление базовой системы...${NC}"
             if [[ "$OS_TYPE" == "ubuntu" ]]; then
                 sudo apt update && sudo apt upgrade -y && sudo apt autoremove -y
@@ -77,14 +72,12 @@ for item in $CHOICES; do
                 rpm-ostree upgrade
             fi
             ;;
-        *)
-            echo -e "${YELLOW}Пропущен неизвестный пункт: $item${NC}"
-            ;;
+        *) echo -e "${YELLOW}Пропущен неизвестный пункт: $item${NC}" ;;
     esac
 done
 
 echo ""
 echo -e "${GREEN}✅ Готово! Установка завершена.${NC}"
-if [[ "$OS_TYPE" == "silverblue" && "$CHOICES" == *"6"* ]]; then
+if [[ "$OS_TYPE" == "silverblue" && "$CHOICES" == *"7"* ]]; then
     echo -e "${YELLOW}Примечание для Silverblue: для применения обновлений rpm-ostree перезагрузите ПК.${NC}"
 fi
