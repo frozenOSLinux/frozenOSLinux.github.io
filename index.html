@@ -576,9 +576,9 @@
     window.execCmd = function(raw) {
       const c = String(raw || '').trim().toLowerCase();
       const secrets = {
-        "sudo rm -rf /": "⚠️ Попытка самоуничтожения заблокирована! Ядро frozenOS NEXT защищено от шаловливых рук 😎",
-        "arch": "I use Arch btw... шутка, здесь Ubuntu 26.04 LTS и Fedora Silverblue! ❄️",
-        "coffee": "☕ Завариваю виртуальный эспрессо для @ultimatechara... Готово! Можно собирать новый ISO."
+        "sudo rm -rf /": "⚠️ Попытка самоуничтожения заблокирована! Ядро frozenOS NEXT защищено от шаловливых рук.",
+        "arch": "I use Arch btw...",
+        "coffee": "☕ Завариваю виртуальный эспрессо для вас... Готово!"
       };
       if (secrets[c]) {
         const out = document.getElementById('term-out');
