@@ -1,0 +1,533 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>frozenOS NEXT — Кастомный дистрибутив Linux</title>
+  <link rel="icon" type="image/svg+xml" href="favicon.svg">
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body { font-family: system-ui, -apple-system, sans-serif; background: #090d16; color: #f1f5f9; line-height: 1.6; }
+    .wrap { max-width: 980px; margin: 0 auto; padding: 0 20px; }
+    header { border-bottom: 1px solid #1e293b; background: #090d16ee; position: sticky; top: 0; padding: 16px 0; z-index: 10; }
+    .nav { display: flex; justify-content: space-between; align-items: center; }
+    .logo { font-weight: 800; font-size: 1.2rem; }
+    .logo span { color: #38bdf8; }
+    .links a { color: #94a3b8; text-decoration: none; margin-left: 20px; font-size: 0.95rem; }
+    .links a:hover { color: #fff; }
+    .hero { text-align: center; padding: 65px 0 45px; }
+    .badge { display: inline-block; background: #0c4a6e; color: #7dd3fc; padding: 5px 14px; border-radius: 20px; font-size: 0.85rem; font-weight: 600; margin-bottom: 18px; }
+    h1 { font-size: clamp(2rem, 5vw, 3.3rem); line-height: 1.15; margin-bottom: 16px; }
+    h1 span { color: #38bdf8; }
+    .sub { max-width: 680px; margin: 0 auto 30px; color: #94a3b8; font-size: 1.08rem; }
+    .btn { display: inline-block; background: #38bdf8; color: #090d16; padding: 13px 24px; border-radius: 10px; font-weight: 700; text-decoration: none; margin: 6px 0; text-align: center; }
+    .btn:hover { background: #7dd3fc; }
+    .btn-sec { background: #1e293b; color: #f1f5f9; margin-left: 8px; }
+    .btn-sec:hover { background: #334155; }
+    .btn-fed { background: #60a5fa; color: #090d16; }
+    .btn-fed:hover { background: #93c5fd; }
+    h2 { font-size: 1.65rem; margin: 48px 0 10px; }
+    .desc { color: #94a3b8; margin-bottom: 22px; }
+    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 16px; }
+    .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(310px, 1fr)); gap: 18px; }
+    .card { background: #111827; border: 1px solid #1e293b; border-radius: 14px; padding: 20px; }
+    .card h3 { font-size: 1.12rem; margin-bottom: 8px; display: flex; justify-content: space-between; align-items: center; }
+    .tag { background: #1e1b4b; color: #a5b4fc; font-size: 0.75rem; padding: 2px 8px; border-radius: 6px; }
+    .tag-u { background: #431407; color: #fdba74; }
+    .tag-f { background: #172554; color: #93c5fd; }
+    .card p { color: #94a3b8; font-size: 0.94rem; }
+    code { color: #38bdf8; background: #090d16; padding: 2px 5px; border-radius: 4px; font-size: 0.86rem; }
+    table { width: 100%; border-collapse: collapse; background: #111827; border-radius: 14px; overflow: hidden; border: 1px solid #1e293b; }
+    th { text-align: left; padding: 13px 16px; background: #0f172a; color: #38bdf8; font-size: 0.94rem; border-bottom: 1px solid #1e293b; }
+    td { padding: 12px 16px; border-bottom: 1px solid #1e293b; font-size: 0.9rem; vertical-align: top; }
+    tr:last-child td { border-bottom: none; }
+    td:first-child { color: #94a3b8; width: 28%; }
+    .dl-card { background: #111827; border: 1px solid #0284c7; border-radius: 16px; padding: 24px; display: flex; flex-direction: column; justify-content: space-between; }
+    .dl-card.fed { border-color: #3b82f6; }
+    .mirror { display: block; margin-top: 10px; font-size: 0.85rem; color: #94a3b8; }
+    .mirror a { color: #38bdf8; text-decoration: underline; }
+    .md5 { background: #090d16; border: 1px solid #1e293b; padding: 10px 12px; border-radius: 10px; margin-top: 16px; display: flex; justify-content: space-between; align-items: center; gap: 8px; flex-wrap: wrap; font-family: monospace; font-size: 0.78rem; color: #38bdf8; }
+    button { background: #1e293b; color: #fff; border: 1px solid #334155; padding: 5px 10px; border-radius: 6px; cursor: pointer; font-size: 0.78rem; }
+    button:hover { background: #334155; }
+    footer { border-top: 1px solid #1e293b; text-align: center; padding: 26px 0; color: #64748b; font-size: 0.9rem; margin-top: 48px; }
+    @media (max-width: 600px) { .links { display: none; } }
+             @keyframes floatOrbs {
+      0% { transform: translate(0, 0) scale(1); }
+      33% { transform: translate(6%, -5%) scale(1.08); }
+      66% { transform: translate(-5%, 6%) scale(0.95); }
+      100% { transform: translate(0, 0) scale(1); }
+    }
+    body {
+      background: #020308;
+      animation: none;
+      position: relative;
+    }
+    body::before {
+      content: "";
+      position: fixed;
+      inset: -15%;
+      z-index: -1;
+      pointer-events: none;
+      background:
+        radial-gradient(circle at 22% 28%, rgba(37, 99, 235, 0.34), transparent 42%),
+        radial-gradient(circle at 78% 22%, rgba(56, 189, 248, 0.26), transparent 40%),
+        radial-gradient(circle at 65% 78%, rgba(29, 78, 216, 0.30), transparent 45%),
+        radial-gradient(circle at 25% 75%, rgba(79, 70, 229, 0.22), transparent 42%);
+      filter: blur(45px);
+      animation: floatOrbs 16s ease-in-out infinite;
+    }
+    .card, .dl-card, table {
+      background: rgba(13, 19, 33, 0.82);
+    }
+        .card, .dl-card, table {
+      background: rgba(17, 24, 39, 0.78);
+      backdrop-filter: none;
+    }
+    .fade {
+      opacity: 0;
+      transform: translateY(24px) scale(0.98);
+      transition: opacity 0.65s cubic-bezier(0.16, 1, 0.3, 1), transform 0.65s cubic-bezier(0.16, 1, 0.3, 1), border-color 0.25s ease, box-shadow 0.25s ease;
+    }
+    .fade.show {
+      opacity: 1;
+      transform: translateY(0) scale(1);
+    }
+        kbd { background: #1e293b; border: 1px solid #334155; border-bottom-width: 2px; border-radius: 5px; padding: 2px 6px; font-family: monospace; font-size: 0.82rem; color: #f8fafc; }
+    .keys-list { list-style: none; margin-top: 10px; font-size: 0.9rem; color: #94a3b8; }
+    .keys-list li { display: flex; justify-content: space-between; align-items: center; padding: 6px 0; border-bottom: 1px solid #1e293b; }
+    .keys-list li:last-child { border-bottom: none; }
+        .tabs { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 16px; }
+    .tab-btn { background: #111827; color: #94a3b8; border: 1px solid #1e293b; padding: 8px 16px; border-radius: 8px; cursor: pointer; font-weight: 600; }
+    .tab-btn.active { background: #38bdf8; color: #090d16; border-color: #38bdf8; }
+    .shot-box { background: #090d16; border: 1px solid #1e293b; border-radius: 14px; overflow: hidden; text-align: center; }
+    .shot-box img { width: 100%; max-height: 460px; object-fit: cover; display: block; }
+    .shot-cap { padding: 12px; font-size: 0.9rem; color: #94a3b8; background: #111827; border-top: 1px solid #1e293b; }
+    .cmd-box { background: #090d16; border: 1px solid #1e293b; padding: 12px 16px; border-radius: 10px; margin-top: 12px; display: flex; justify-content: space-between; align-items: center; gap: 10px; font-family: monospace; font-size: 0.85rem; color: #38bdf8; }
+        .shot-box img { cursor: zoom-in; transition: transform 0.25s ease; }
+    .shot-box img:hover { transform: scale(1.01); }
+    .lightbox { position: fixed; inset: 0; background: rgba(2, 3, 8, 0.92); backdrop-filter: blur(8px); display: none; justify-content: center; align-items: center; z-index: 1000; padding: 20px; cursor: zoom-out; }
+    .lightbox.open { display: flex; }
+    .lightbox img { max-width: 95%; max-height: 92vh; border-radius: 12px; border: 1px solid #334155; box-shadow: 0 20px 50px rgba(0, 0, 0, 0.8); }
+        .quiz-box { background: #111827; border: 1px solid #1e293b; border-radius: 16px; padding: 24px; }
+    .quiz-q { font-weight: 700; font-size: 1.05rem; margin: 16px 0 10px; color: #f8fafc; }
+    .quiz-q:first-child { margin-top: 0; }
+    .quiz-opts { display: flex; gap: 10px; flex-wrap: wrap; }
+    .q-btn { background: #090d16; color: #cbd5e1; border: 1px solid #334155; padding: 9px 16px; border-radius: 9px; cursor: pointer; font-size: 0.9rem; transition: 0.2s; }
+    .q-btn:hover { border-color: #38bdf8; color: #fff; }
+        @keyframes popIn {
+      0% { opacity: 0; transform: translateY(16px) scale(0.96); }
+      100% { opacity: 1; transform: translateY(0) scale(1); }
+    }
+    .q-btn {
+      background: #090d16; color: #cbd5e1; border: 1px solid #334155;
+      padding: 10px 18px; border-radius: 10px; cursor: pointer; font-size: 0.9rem;
+      transition: transform 0.22s cubic-bezier(0.34, 1.56, 0.64, 1), background 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
+    }
+    .q-btn:hover { transform: translateY(-2px); border-color: #38bdf8; color: #fff; }
+    .q-btn:active { transform: scale(0.95); }
+    .q-btn.sel {
+      background: linear-gradient(135deg, #0284c7, #2563eb);
+      color: #fff; border-color: #7dd3fc; font-weight: 600;
+      transform: translateY(-2px) scale(1.03);
+      box-shadow: 0 8px 22px -6px rgba(56, 189, 248, 0.55);
+    }
+    .quiz-res {
+      margin-top: 22px; padding: 20px; border-radius: 14px;
+      background: linear-gradient(145deg, rgba(14, 165, 233, 0.14), rgba(37, 99, 235, 0.08));
+      border: 1px solid rgba(56, 189, 248, 0.45);
+      box-shadow: 0 12px 30px -10px rgba(56, 189, 248, 0.25);
+      display: none;
+    }
+    .quiz-res.anim {
+      display: block;
+      animation: popIn 0.45s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    }
+        .term-win { background: #060911; border: 1px solid #334155; border-radius: 14px; overflow: hidden; box-shadow: 0 20px 50px rgba(0, 0, 0, 0.7); font-family: "JetBrains Mono", "Fira Code", monospace; margin-bottom: 24px; }
+    .term-bar { background: #111827; padding: 10px 16px; display: flex; align-items: center; gap: 8px; border-bottom: 1px solid #1e293b; }
+    .dot { width: 12px; height: 12px; border-radius: 50%; }
+    .dot.r { background: #ef4444; } .dot.y { background: #eab308; } .dot.g { background: #22c55e; }
+    .term-title { margin-left: 8px; font-size: 0.82rem; color: #94a3b8; }
+    .term-body { padding: 18px; height: 270px; overflow-y: auto; font-size: 0.88rem; line-height: 1.55; color: #e2e8f0; cursor: text; }
+    .term-line { margin-bottom: 6px; white-space: pre-wrap; }
+    .term-input-row { display: flex; align-items: center; gap: 8px; }
+    .prompt { color: #38bdf8; font-weight: 700; white-space: nowrap; }
+    #term-in { background: transparent; border: none; color: #f8fafc; font-family: inherit; font-size: 0.88rem; width: 100%; outline: none; caret-color: #38bdf8; }
+    .term-chips { display: flex; gap: 8px; flex-wrap: wrap; padding: 10px 16px; background: #0b101d; border-top: 1px solid #1e293b; }
+    .chip { background: #1e293b; color: #7dd3fc; border: 1px solid #334155; border-radius: 6px; padding: 4px 10px; font-size: 0.78rem; cursor: pointer; font-family: monospace; }
+    .chip:hover { background: #38bdf8; color: #090d16; }
+        .btn-tg { background: #229ED9; color: #fff; }
+    .btn-tg:hover { background: #38bdf8; color: #090d16; }
+</style>
+</head>
+<body>
+  <header>
+    <div class="wrap nav">
+      <div class="logo">❄️ frozenOS <span>NEXT</span></div>
+      <div class="links">
+              <div class="links">
+        <a href="#de">Окружения</a>
+        <a href="#soft">Состав</a>
+        <a href="#specs">Характеристики</a>
+        <a href="#dl">Скачать</a>
+      </div>
+    </div>
+        <button id="lang-btn" onclick="toggleLang()" style="margin-left: 16px; padding: 4px 10px; font-weight: 700; color: #38bdf8; border-color: #38bdf8;">EN</button>
+      </div>
+    </div>
+  </header>
+  <div class="wrap">
+    <div class="hero">
+      <div class="badge">Релиз 20.12.26 LTS • Редакции Ubuntu и Fedora Silverblue</div>
+      <h1>Четыре окружения.<br><span>Готовность к работе офлайн.</span></h1>
+      <p class="sub">Кастомный дистрибутив Linux в двух редакциях — классической на базе Ubuntu 26.04 LTS и атомарной на базе Fedora Silverblue. Драйверы NVIDIA/AMD и полезный софт из коробки.</p>
+      <a href="#dl" class="btn">⬇️ Выбрать и скачать ISO</a>
+      <a href="#specs" class="btn btn-sec">Сравнить редакции</a>
+    </div>
+    <h2 id="de">Выбор окружения на экране входа</h2>
+    <p class="desc">Переключайтесь между классическими рабочими столами и тайлинговыми Wayland-композиторами через шестерёнку на экране входа.</p>
+    <div class="grid">
+      <div class="card"><h3>GNOME <span class="tag">Wayland</span></h3><p>Современная рабочая среда с менеджером расширений (Extension Manager) и GNOME Tweaks.</p></div>
+      <div class="card"><h3>KDE Plasma <span class="tag">Desktop</span></h3><p>Гибкий рабочий стол с файловым менеджером Dolphin, терминалом Konsole и полной кастомизацией.</p></div>
+      <div class="card"><h3>Hyprland <span class="tag">Tiling</span></h3><p>Динамический тайлинговый Wayland-композитор с плавными анимациями, XWayland и порталами.</p></div>
+      <div class="card"><h3>Niri + DMS <span class="tag">Scrollable</span></h3><p>Скроллируемый тайлинговый композитор Niri в связке с современной оболочкой DankMaterialShell.</p></div>
+    </div>
+    <h2 id="soft">Что вшито в сборку</h2>
+    <p class="desc">Драйверы и базовые программы работают сразу после установки без подключения к сети.</p>
+    <div class="grid-2">
+      <div class="card"><h3>🎮 Драйверы и оборудование</h3><p>Открытые модули ядра NVIDIA (620-open) с параметрами <code>modeset=1</code> и <code>fbdev=1</code>, микрокод AMD, стек Mesa/Vulkan и <code>open-vm-tools</code> для VMware.</p></div>
+      <div class="card"><h3>🌐 Браузер без Snap</h3><p>Из Ubuntu-редакции вырезаны LibreOffice и Snap-пакет Firefox. Вместо них установлен нативный <code>.deb</code>-пакет Chromium.</p></div>
+      <div class="card"><h3>🛠️ Системные утилиты</h3><p>Монитор <code>btop</code>, вывод инфо <code>fastfetch</code>, анализатор диска <code>ncdu</code>, разметка <code>GParted</code>, бэкапы <code>Timeshift</code> и установщик <code>GDebi</code>.</p></div>
+      <div class="card"><h3>⚛️ Особенности Silverblue</h3><p>Атомарная редакция на базе Fedora Silverblue использует неизменяемый корень (<code>ostree</code>), безопасный откат обновлений при перезагрузке и изоляцию софта через Flatpak и Toolbox.</p></div>
+    </div>
+
+    <h2 id="specs">Характеристики редакций</h2>
+    <p class="desc">Сравнение параметров обоих образов. Для записи на флешку используйте Ventoy, Rufus или Fedora Media Writer.</p>
+    <table>
+      <tr><th>Параметр</th><th>Ubuntu Edition</th><th>Fedora Silverblue Edition</th></tr>
+      <tr><td>База системы</td><td>Ubuntu 26.04 LTS ("Resolute Raccoon")</td><td>Fedora Silverblue (Atomic Desktop, x86_64)</td></tr>
+      <tr><td>Модель обновлений</td><td>Классическая (<code>apt</code> + <code>dpkg</code>)</td><td>Атомарная с неизменяемым корнем (<code>rpm-ostree</code>)</td></tr>
+      <tr><td>Ядро и графика</td><td>Linux <code>7.0.0-48-generic</code>, NVIDIA 620-open, Mesa</td><td>Свежее ядро Fedora, Mesa/Vulkan, Wayland-стек</td></tr>
+      <tr><td>Установка программ</td><td>Нативные <code>.deb</code>, Flatpak, AppImage (без Snap)</td><td>Flatpak (Flathub), контейнеры Toolbox/Distrobox, слои <code>rpm-ostree</code></td></tr>
+      <tr><td>Файловая система</td><td>ext4 / Btrfs + поддержка NTFS, exFAT</td><td>Btrfs по умолчанию (с поддержкой снапшотов)</td></tr>
+      <tr><td>Системные требования</td><td>От 4–6 ГБ ОЗУ, от 25 ГБ на диске, GPU с OpenGL 3.3 / Vulkan</td><td>От 4 ГБ ОЗУ, от 20–25 ГБ на диске, GPU с OpenGL 3.3 / Vulkan</td></tr>
+    </table>
+        <h2 id="guide">Как записать и запустить</h2>
+    <p class="desc">Краткая инструкция для установки на реальное железо или теста в виртуальной машине.</p>
+    <div class="grid-2">
+      <div class="card">
+        <h3>💾 Запись на флешку (от 8 ГБ)</h3>
+        <p style="margin-bottom: 8px;"><strong>Ventoy (рекомендуется):</strong> установите Ventoy на флешку и просто скопируйте туда оба файла <code>.iso</code>.</p>
+        <p><strong>Rufus / BalenaEtcher:</strong> выберите образ и нажмите «Старт» (для Rufus при запросе выберите режим <em>ISO-образа</em> или <em>DD</em>).</p>
+      </div>
+      <div class="card">
+        <h3>🖥️ Запуск в VMware / VirtualBox</h3>
+        <p style="margin-bottom: 8px;">Выделите от <strong>4–6 ГБ ОЗУ</strong> и диск от <strong>25 ГБ</strong>.</p>
+        <p>Обязательно включите <strong>3D-ускорение графики</strong> (<em>Accelerate 3D graphics</em>) в настройках дисплея ВМ, иначе Wayland-сессии Hyprland и Niri не запустятся.</p>
+      </div>
+    </div>
+
+    <h2 id="keys">Шпаргалка по управлению</h2>
+    <p class="desc">Базовые сочетания клавиш и команды для быстрого старта после входа в систему.</p>
+    <div class="grid-2">
+      <div class="card">
+        <h3>⌨️ Hyprland и Niri + DMS</h3>
+        <ul class="keys-list">
+          <li><span>Открыть терминал</span><span><kbd>Super</kbd> + <kbd>Enter</kbd> / <kbd>Q</kbd></span></li>
+          <li><span>Меню приложений / DMS</span><span><kbd>Super</kbd> + <kbd>D</kbd> / <kbd>Space</kbd></span></li>
+          <li><span>Закрыть активное окно</span><span><kbd>Super</kbd> + <kbd>C</kbd> / <kbd>Q</kbd></span></li>
+          <li><span>Переключить рабочее место</span><span><kbd>Super</kbd> + <kbd>1..9</kbd></span></li>
+        </ul>
+      </div>
+      <div class="card">
+        <h3>⚛️ Команды Fedora Silverblue</h3>
+        <ul class="keys-list">
+          <li><span>Обновить систему</span><code>rpm-ostree upgrade</code></li>
+          <li><span>Откатить обновление</span><code>rpm-ostree rollback</code></li>
+          <li><span>Поставить программу</span><code>flatpak install flathub ...</code></li>
+          <li><span>Контейнер для утилит</span><code>toolbox enter</code></li>
+        </ul>
+      </div>
+    </div>
+    <h2 id="shots">Галерея окружений</h2>
+    <p class="desc">Переключайте вкладки, чтобы посмотреть внешний вид каждого рабочего стола.</p>
+    <div class="tabs">
+      <button class="tab-btn active" onclick="setShot(0, this)">GNOME</button>
+      <button class="tab-btn" onclick="setShot(1, this)">KDE Plasma</button>
+      <button class="tab-btn" onclick="setShot(2, this)">Hyprland</button>
+      <button class="tab-btn" onclick="setShot(3, this)">Niri + DMS</button>
+    </div>
+        <div class="shot-box">
+      <img id="shot-img" src="screenshots/gnome.png" alt="Скриншот окружения" onclick="openLb(this.src)" onerror="this.style.display='none'">
+      <div id="shot-cap" class="shot-cap">GNOME Wayland — чистый рабочий стол с Extension Manager и GNOME Tweaks</div>
+    </div>
+    
+    <div id="lb" class="lightbox" onclick="this.classList.remove('open')">
+      <img id="lb-img" src="" alt="Полный размер">
+    </div>
+    <h2 id="post">Пост-установка (при наличии сети)</h2>
+    <p class="desc">Если подключили интернет, выполните одну команду в терминале для быстрой установки игр и софта (Steam, Discord, OBS, кодеки):</p>
+    <div class="card">
+      <h3>⚡ Скрипт быстрой донастройки</h3>
+      <div class="cmd-box">
+        <span id="post-cmd">curl -fsSL https://michaelvenchenko-del.github.io/postinstall.sh | bash</span>
+        <button onclick="copy('post-cmd', this)">Копировать</button>
+      </div>
+    </div>
+
+    <h2 id="changelog">История изменений и обратная связь</h2>
+    <div class="grid-2">
+      <div class="card">
+        <h3>📋 Релиз 20.12.26 LTS</h3>
+        <p style="margin-top:8px;">• Выпущены две редакции: Ubuntu 26.04 LTS и Fedora Silverblue.<br>• Вшиты 4 окружения (GNOME, KDE, Hyprland, Niri + DMS).<br>• Интегрированы открытые модули NVIDIA 620-open и микрокод AMD.<br>• Вырезаны Firefox Snap и LibreOffice, добавлен нативный Chromium.</p>
+      </div>
+      <div class="card">
+              <div class="card">
+        <h3>💬 Сообщить о баге или предложить идею</h3>
+        <p style="margin-top:8px; margin-bottom:14px;">Нашли проблему на своём железе, хотите предложить пакеты или задать вопрос? Напишите напрямую в Telegram или откройте Issue на GitHub.</p>
+        <div style="display: flex; gap: 10px; flex-wrap: wrap;">
+          <a href="https://t.me/ultimatechara" target="_blank" class="btn btn-tg" style="margin:0;">✈️ Telegram (@ultimatechara)</a>
+          <a href="https://github.com/michaelvenchenko-del/michaelvenchenko-del.github.io"
+            target="_blank" class="btn btn-sec" style="margin:0;">GitHub Issues</a>
+        </div>
+      </div>
+    </div>
+            <h2 id="term">Попробуйте систему в живом терминале</h2>
+    <p class="desc">Нажмите на быструю команду ниже или введите свою (<code>help</code>, <code>fastfetch</code>, <code>uname -a</code>, <code>gpu</code>, <code>clear</code>):</p>
+    <div class="term-win">
+      <div class="term-bar">
+        <span class="dot r"></span><span class="dot y"></span><span class="dot g"></span>
+        <span class="term-title">user@frozenos-next: ~ (zsh)</span>
+      </div>
+      <div id="term-out" class="term-body" onclick="document.getElementById('term-in').focus()">
+        <div class="term-line" style="color: #7dd3fc;">Добро пожаловать в интерактивную консоль frozenOS NEXT 20.12.26 LTS! Введите 'help' или кликните по команде снизу.</div>
+        <div class="term-input-row">
+          <span class="prompt">user@frozenos:~$</span>
+          <input id="term-in" type="text" autocomplete="off" spellcheck="false" onkeydown="if(event.key==='Enter') execCmd(this.value)">
+        </div>
+      </div>
+      <div class="term-chips">
+        <button type="button" class="chip" onclick="execCmd('fastfetch')">fastfetch</button>
+        <button type="button" class="chip" onclick="execCmd('uname -a')">uname -a</button>
+        <button type="button" class="chip" onclick="execCmd('gpu')">nvidia-smi / vulkan</button>
+        <button type="button" class="chip" onclick="execCmd('de')">session-list</button>
+        <button type="button" class="chip" onclick="execCmd('clear')">clear</button>
+      </div>
+    </div>
+    </div>
+        <h2 id="quiz">Подбор редакции за 10 секунд</h2>
+    <p class="desc">Ответьте на 3 вопроса, и система подскажет идеальную версию frozenOS NEXT и рабочее окружение.</p>
+    <div class="quiz-box">
+      <div class="quiz-q">1. Какая видеокарта стоит в вашем ПК или ноутбуке?</div>
+      <div class="quiz-opts" data-q="gpu">
+        <button class="q-btn" onclick="pick(this, 'gpu', 'nvidia')">NVIDIA (GTX 16xx / RTX)</button>
+        <button class="q-btn" onclick="pick(this, 'gpu', 'amd')">AMD Radeon / Intel</button>
+        <button class="q-btn" onclick="pick(this, 'gpu', 'vm')">Виртуальная машина (VMware)</button>
+      </div>
+
+      <div class="quiz-q">2. Как вы планируете использовать систему?</div>
+      <div class="quiz-opts" data-q="use">
+        <button class="q-btn" onclick="pick(this, 'use', 'stable')">Максимальная стабильность и привычный софт</button>
+        <button class="q-btn" onclick="pick(this, 'use', 'atomic')">Неубиваемая система с откатом обновлений</button>
+      </div>
+
+      <div class="quiz-q">3. Какой стиль интерфейса вам ближе?</div>
+      <div class="quiz-opts" data-q="ui">
+        <button class="q-btn" onclick="pick(this, 'ui', 'classic')">Классический рабочий стол с панелью и окнами</button>
+        <button class="q-btn" onclick="pick(this, 'ui', 'tiling')">Быстрый тайлинг с клавиатуры (без лишних кликов)</button>
+      </div>
+
+      <div id="quiz-res" class="quiz-res">
+        <h4 id="res-title"></h4>
+        <p id="res-desc" style="color: #cbd5e1; font-size: 0.95rem; margin-bottom: 12px;"></p>
+        <a href="#dl" class="btn" style="padding: 10px 20px; font-size: 0.9rem; margin: 0;">Перейти к скачиванию ⬇️</a>
+      </div>
+    </div>
+
+    <h2 id="dl">Скачать frozenOS NEXT</h2>
+    <p class="desc">Выберите подходящую редакцию. Перед записью на флешку рекомендуется сверить контрольную сумму MD5.</p>
+    <div class="grid-2">
+      <div class="dl-card">
+        <div>
+          <h3>Ubuntu 26.04 LTS <span class="tag tag-u">6.87 GiB</span></h3>
+          <p style="margin: 10px 0 18px;">Классическая редакция на базе Ubuntu 26.04 (Kernel 7.0.0-48-generic) со всеми четырьмя окружениями и драйверами.</p>
+          <a href="https://drive.google.com/file/d/17e3tR4LE5vDyPuFS9jBCU8ZKo8Ve66Iq/view?usp=drive_link" class="btn" style="width: 100%;">⬇️ Скачать Ubuntu Edition</a>
+          <span class="mirror">Зеркало: <a href="https://drive.usercontent.google.com/download?id=17e3tR4LE5vDyPuFS9jBCU8ZKo8Ve66Iq&export=download&authuser=0" target="_blank">открыть на Google Диске</a></span>
+        </div>
+        <div class="md5">
+          <span>MD5: <strong id="h-u">6ed978e1d36b0e4a1a22da7fb0a048c1</strong></span>
+          <button onclick="copy('h-u', this)">Копировать</button>
+        </div>
+      </div>
+
+      <div class="dl-card fed">
+        <div>
+          <h3>Fedora Silverblue <span class="tag tag-f">Atomic</span></h3>
+          <p style="margin: 10px 0 18px;">Атомарная редакция (<code>frozenos-next-x86_64.iso</code>) с неизменяемой корневой системой <code>rpm-ostree</code> и свежим стеком Fedora.</p>
+          <a href="https://pixeldrain.com/u/MZLdUXX8" target="_blank" class="btn btn-fed" style="width: 100%;">⬇️ Скачать Silverblue Edition</a>
+          <span class="mirror">Зеркало: <a href="https://pixeldrain.com/u/MZLdUXX8" target="_blank">открыть на Pixeldrain</a></span>
+        </div>
+        <div class="md5">
+          <span>MD5: <strong id="h-f">6abd5197a848ac1b5d8bb14568a0329f</strong></span>
+          <button onclick="copy('h-f', this)">Копировать</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <footer>frozenOS NEXT • Кастомный дистрибутив Linux</footer>
+
+  <script>
+    function copy(id, btn) {
+      navigator.clipboard.writeText(document.getElementById(id).innerText);
+      btn.innerText = "Готово!";
+      setTimeout(() => btn.innerText = "Копировать", 2000);
+    }
+  </script>
+    <script>
+        const ans = {};
+    function pick(btn, q, val) {
+      btn.parentElement.querySelectorAll('.q-btn').forEach(b => b.classList.remove('sel'));
+      btn.classList.add('sel');
+      ans[q] = val;
+      if (ans.gpu && ans.use && ans.ui) {
+        const isUbuntu = ans.gpu === 'nvidia' || ans.use === 'stable';
+        const ed = isUbuntu ? 'Ubuntu 26.04 LTS Edition' : 'Fedora Silverblue Edition';
+        const de = ans.ui === 'tiling'
+          ? (ans.gpu === 'vm' ? 'Niri + DMS (не забудьте 3D-ускорение в ВМ)' : 'Hyprland или Niri + DMS')
+          : (ans.use === 'atomic' ? 'GNOME Wayland' : 'KDE Plasma или GNOME');
+        document.getElementById('res-title').innerText = `✨ Ваш идеальный выбор: ${ed}`;
+        document.getElementById('res-desc').innerText = `Рекомендуемое окружение на экране входа: ${de}. ` +
+          (ans.gpu === 'nvidia' ? 'В Ubuntu-редакции уже вшиты открытые модули NVIDIA 620-open и настроен Wayland.' : 'Система готова к работе сразу после записи на флешку.');
+        const res = document.getElementById('quiz-res');
+        res.classList.remove('anim');
+        void res.offsetWidth;
+        res.classList.add('anim');
+      }
+    }
+    </script>
+    <script>
+    const scrollEls = document.querySelectorAll('.hero, .card, .dl-card, table, .quiz-box, .shot-box');
+    scrollEls.forEach((el, i) => {
+      el.classList.add('fade');
+      el.style.transitionDelay = (i % 3) * 0.08 + 's';
+    });
+
+    const reveal = (el) => {
+      el.classList.add('show');
+      setTimeout(() => { el.style.transitionDelay = '0s'; }, 700);
+    };
+
+    if ('IntersectionObserver' in window) {
+      const io = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting) {
+            reveal(entry.target);
+            io.unobserve(entry.target);
+          }
+        });
+      }, { threshold: 0.12, rootMargin: '0px 0px -40px 0px' });
+
+      scrollEls.forEach(el => io.observe(el));
+    } else {
+      scrollEls.forEach(reveal);
+    }
+  </script>
+    <script>
+    const dictEN = {
+      "Окружения": "Environments",
+      "Состав": "Features",
+      "Характеристики": "Specs",
+      "Скачать": "Download",
+      "Релиз 20.12.26 LTS • Редакции Ubuntu и Fedora Silverblue": "Release 20.12.26 LTS • Ubuntu & Fedora Silverblue Editions",
+      "Готовность к работе офлайн.": "Ready to work offline.",
+      "⬇️ Выбрать и скачать ISO": "⬇️ Choose & Download ISO",
+      "Сравнить редакции": "Compare Editions",
+      "Выбор окружения на экране входа": "Choose your environment at login",
+      "Что вшито в сборку": "What's inside the build",
+      "Характеристики редакций": "Edition Specifications",
+      "Как записать и запустить": "How to flash & boot",
+      "Шпаргалка по управлению": "Quick Controls & Cheatsheet",
+      "Галерея окружений": "Environment Gallery",
+      "Пост-установка (при наличии сети)": "Post-Install (when online)",
+      "История изменений и обратная связь": "Changelog & Feedback",
+      "Подбор редакции за 10 секунд": "Find your edition in 10 seconds",
+      "Скачать frozenOS NEXT": "Download frozenOS NEXT",
+      "⬇️ Скачать Ubuntu Edition": "⬇️ Download Ubuntu Edition",
+      "⬇️ Скачать Silverblue Edition": "⬇️ Download Silverblue Edition",
+      "Копировать": "Copy"
+    };
+
+    let curLang = localStorage.getItem('lang') || 'ru';
+
+    function applyLang(lang) {
+      const btn = document.getElementById('lang-btn');
+      if (btn) btn.innerText = lang === 'ru' ? 'EN' : 'RU';
+      document.documentElement.lang = lang;
+
+      if (lang === 'en') {
+        document.querySelectorAll('a, button, h2, .badge, h1 span').forEach(el => {
+          const txt = el.innerText.trim();
+          if (!el.dataset.ru) el.dataset.ru = txt;
+          if (dictEN[txt]) el.innerText = dictEN[txt];
+        });
+        const sub = document.querySelector('.sub');
+        if (sub) {
+          if (!sub.dataset.ru) sub.dataset.ru = sub.innerText;
+          sub.innerText = "Custom Linux distribution in two editions — classic Ubuntu 26.04 LTS and atomic Fedora Silverblue. NVIDIA/AMD drivers and essential tools out of the box.";
+        }
+      } else {
+        document.querySelectorAll('[data-ru]').forEach(el => {
+          el.innerText = el.dataset.ru;
+        });
+      }
+      localStorage.setItem('lang', lang);
+    }
+
+    function toggleLang() {
+      curLang = curLang === 'ru' ? 'en' : 'ru';
+      applyLang(curLang);
+    }
+
+    if (curLang === 'en') applyLang('en');
+  </script>
+  <script>
+      (function() {
+        const out = document.getElementById('term-out');
+        const inputRow = out ? out.querySelector('.term-input-row') : null;
+        const inp = document.getElementById('term-in');
+        const db = {
+          help: "Команды:\n  fastfetch — инфо о системе\n  uname -a  — версия ядра\n  gpu       — драйверы NVIDIA / AMD\n  de        — список окружений\n  clear     — очистить экран",
+          fastfetch: "OS: frozenOS NEXT 20.12.26 LTS (Ubuntu / Silverblue)\nKernel: 7.0.0-48-generic x86_64\nDE/WM: GNOME | KDE Plasma | Hyprland | Niri + DMS\nGPU: NVIDIA 620-open / AMD Mesa Vulkan\nBrowser: Chromium (.deb, No Snap)",
+          "uname -a": "Linux frozenos-next 7.0.0-48-generic #48-Ubuntu SMP x86_64 GNU/Linux",
+          gpu: "[OK] nvidia-drm.modeset=1 nvidia-drm.fbdev=1\n[OK] NVIDIA 620-open & AMD Mesa Vulkan active",
+          de: "* gnome-wayland.desktop\n* plasma.desktop\n* hyprland.desktop\n* niri.desktop (DankMaterialShell)"
+        };
+
+        window.execCmd = function(raw) {
+          if (!out || !inputRow) return;
+          const c = String(raw || '').trim().toLowerCase();
+          if (!c) return;
+          if (c === 'clear') {
+            out.querySelectorAll('.term-line').forEach(el => el.remove());
+            if (inp) inp.value = '';
+            return;
+          }
+          const eLine = document.createElement('div');
+          eLine.className = 'term-line';
+          eLine.innerHTML = '<span class="prompt">user@frozenos:~$</span> ' + raw;
+          out.insertBefore(eLine, inputRow);
+
+          const rLine = document.createElement('div');
+          rLine.className = 'term-line';
+          rLine.style.color = db[c] ? '#94a3b8' : '#f87171';
+          rLine.innerText = db[c] || ("zsh: command not found: " + raw + ". Введите 'help'");
+          out.insertBefore(rLine, inputRow);
+
+          if (inp) inp.value = '';
+          out.scrollTop = out.scrollHeight;
+        };
+      })();
+    </script>
+</body>
+</html>
