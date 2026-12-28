@@ -775,9 +775,12 @@ body.t-deltarune * {
   </div>
 <audio id="stw-audio" src="save_the_world.mp3" loop preload="auto"></audio>
 <div id="music-player" style="display:none; position:fixed; bottom:18px; right:18px; z-index:9999; background:#000; color:#facc15; border:3px solid #facc15; padding:10px 14px; font-family:'Press Start 2P',monospace; font-size:0.62rem; flex-direction:column; gap:8px; min-width:250px; box-shadow:0 8px 25px rgba(0,0,0,0.85);">
-  <div style="display:flex; justify-content:space-between; align-items:center; gap:10px;">
+  <div style="display:flex; justify-content:space-between; align-items:center; gap:8px;">
     <button id="music-btn" onclick="toggleMusic()" style="background:none; border:none; color:#facc15; font-family:inherit; font-size:inherit; cursor:pointer; padding:0;">🔊 SAVE the World</button>
-    <span id="music-time" style="color:#fff; font-size:0.55rem;">0:00 / 0:00</span>
+    <div style="display:flex; align-items:center; gap:8px;">
+      <button onclick="switchTrack()" title="Следующий трек" style="background:none; border:none; color:#fff; font-family:inherit; font-size:0.7rem; cursor:pointer; padding:0;">⏭</button>
+      <span id="music-time" style="color:#fff; font-size:0.55rem;">0:00 / 0:00</span>
+    </div>
   </div>
   <input id="music-seek" type="range" min="0" max="100" value="0" step="0.1" oninput="seekMusic(this.value)" style="width:100%; accent-color:#facc15; cursor:pointer; height:6px; background:#334155;">
 </div>
@@ -959,6 +962,85 @@ body.t-deltarune * {
   body.t-deltarune, body.t-deltarune * {
     word-spacing: 8px !important;
   }
-</style>
+    </style>
+  <script>
+      const tracks = [
+    { name: 'SAVE the World', src: 'save_the_world.mp3', color: '#facc15' },
+    { name: 'BIG SHOT', src: 'deltarune.mp3', color: '#2dd4bf' }
+  ];
+  let curTrack = 0;
+
+  window.playTrack = function(idx) {
+    curTrack = idx;
+    const audio = document.getElementById('stw-audio');
+    const player = document.getElementById('music-player');
+    const mBtn = document.getElementById('music-btn');
+    const seek = document.getElementById('music-seek');
+    if (!audio || !player || !mBtn) return;
+
+    audio.src = tracks[idx].src;
+    audio.volume = 0;
+    audio.currentTime = 0;
+    audio.play().catch(() => {});
+
+    let vol = 0;
+    const t = setInterval(() => {
+      vol += 0.025;
+      if (vol >= 0.5) { audio.volume = 0.5; clearInterval(t); }
+      else { audio.volume = vol; }
+    }, 125);
+
+    player.style.display = 'flex';
+    player.style.borderColor = tracks[idx].color;
+    mBtn.style.color = tracks[idx].color;
+    mBtn.innerText = '🔊 ' + tracks[idx].name;
+    if (seek) seek.style.accentColor = tracks[idx].color;
+  };
+
+  window.switchTrack = function() {
+    window.playTrack((curTrack + 1) % tracks.length);
+  };
+
+  window.toggleMusic = function() {
+    const audio = document.getElementById('stw-audio');
+    const mBtn = document.getElementById('music-btn');
+    if (!audio || !mBtn) return;
+    if (audio.paused) {
+      audio.volume = 0.5;
+      audio.play();
+      mBtn.innerText = '🔊 ' + tracks[curTrack].name;
+    } else {
+      audio.pause();
+      mBtn.innerText = '🔇 Пауза';
+    }
+  };
+
+  function triggerFountain() {
+    const ff = document.getElementById('fountain-flash');
+    if (!ff) return;
+    ff.style.transition = 'opacity 0.6s ease-in';
+    ff.style.opacity = '1';
+    setTimeout(() => {
+      if (window.setTheme) window.setTheme('t-deltarune');
+      const sel = document.getElementById('theme-sel');
+      if (sel) sel.value = 't-deltarune';
+      ff.style.transition = 'opacity 1s ease-out';
+      ff.style.opacity = '0';
+      window.playTrack(1);
+    }, 650);
+  }
+
+  const prevExec2 = window.execCmd;
+  window.execCmd = function(raw) {
+    const c = String(raw || '').trim().toLowerCase();
+    if (c === 'fountain' || c === 'dark fountain' || c === 'deltarune') {
+      const inp = document.getElementById('term-in');
+      if (inp) inp.value = '';
+      triggerFountain();
+      return;
+    }
+    if (prevExec2) prevExec2(raw);
+  };
+</script>
 </body>
 </html>
