@@ -169,6 +169,36 @@
     body.t-sunset .logo span, body.t-sunset h2, body.t-sunset .prompt { color: #fb923c; }
     @keyframes spinSnow { 0% { transform: rotate(0deg) scale(1); } 50% { transform: rotate(180deg) scale(1.35); } 100% { transform: rotate(360deg) scale(1); } }
     .snow-spin { display: inline-block; animation: spinSnow 0.8s ease; }
+        /* Тема Undertale */
+    body.t-undertale { background: #000000; font-family: 'Press Start 2P', monospace; font-size: 0.78rem; line-height: 1.8; }
+    body.t-undertale::before { display: none; }
+    body.t-undertale .card, body.t-undertale .dl-card, body.t-undertale table, body.t-undertale .quiz-box, body.t-undertale .shot-box, body.t-undertale .term-win {
+      background: #000000; border: 4px solid #ffffff; border-radius: 0; box-shadow: none;
+    }
+    body.t-undertale .card:hover, body.t-undertale .dl-card:hover { border-color: #facc15; transform: translateY(-3px); }
+    body.t-undertale .logo span, body.t-undertale h2, body.t-undertale .prompt, body.t-undertale code { color: #facc15; }
+    body.t-undertale h1 span { background: none; color: #ef4444; animation: none; }
+    body.t-undertale .btn, body.t-undertale .q-btn.sel, body.t-undertale .tab-btn.active {
+      background: #000000; color: #facc15; border: 3px solid #facc15; border-radius: 0;
+    }
+    body.t-undertale .btn:hover { background: #facc15; color: #000000; }
+
+    /* Тема Deltarune */
+    body.t-deltarune { background: #0d0618; font-family: 'VT323', monospace; font-size: 1.25rem; line-height: 1.5; }
+    body.t-deltarune::before {
+      background: radial-gradient(circle at 25% 25%, rgba(168, 85, 247, 0.35), transparent 45%),
+                  radial-gradient(circle at 75% 75%, rgba(45, 212, 191, 0.28), transparent 45%);
+    }
+    body.t-deltarune .card, body.t-deltarune .dl-card, body.t-deltarune table, body.t-deltarune .quiz-box, body.t-deltarune .shot-box, body.t-deltarune .term-win {
+      background: #140a24; border: 3px solid #a855f7; border-radius: 4px; box-shadow: 0 0 18px rgba(168, 85, 247, 0.25);
+    }
+    body.t-deltarune .card:hover, body.t-deltarune .dl-card:hover { border-color: #2dd4bf; box-shadow: 0 0 24px rgba(45, 212, 191, 0.4); }
+    body.t-deltarune .logo span, body.t-deltarune h2, body.t-deltarune .prompt { color: #2dd4bf; }
+    body.t-deltarune h1 span { background: linear-gradient(90deg, #c084fc, #2dd4bf, #c084fc); background-size: 200% auto; -webkit-background-clip: text; color: transparent; }
+    body.t-deltarune .btn, body.t-deltarune .q-btn.sel, body.t-deltarune .tab-btn.active {
+      background: #7e22ce; color: #ffffff; border: 2px solid #2dd4bf; border-radius: 4px;
+    }
+    body.t-deltarune .btn:hover { background: #2dd4bf; color: #0d0618; }
 </style>
 </head>
 <body>
@@ -187,6 +217,8 @@
           <option value="t-cyber">🔮 Киберпанк</option>
           <option value="t-matrix">🧪 Матрица</option>
           <option value="t-sunset">🌅 Закат</option>
+          <option value="t-undertale">❤️ Undertale</option>
+          <option value="t-deltarune">♠️ Deltarune</option>
         </select>
         <button id="lang-btn" onclick="toggleLang()" style="padding: 4px 10px; font-weight: 700; color: #38bdf8; border-color: #38bdf8;">EN</button>
       </div>
@@ -546,11 +578,11 @@
       })();
     </script>
     <script>
-    function setTheme(t) {
-      document.body.classList.remove('t-cyber', 't-matrix', 't-sunset');
+        function setTheme(t) {
+      document.body.classList.remove('t-cyber', 't-matrix', 't-sunset', 't-undertale', 't-deltarune');
       if (t) document.body.classList.add(t);
       localStorage.setItem('fos-theme', t);
-    }
+        }
     const savedTheme = localStorage.getItem('fos-theme');
     if (savedTheme) {
       setTheme(savedTheme);
