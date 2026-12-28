@@ -182,7 +182,7 @@
       background: #000000 !important; color: #facc15 !important; border: 3px solid #facc15 !important; border-radius: 0 !important;
     }
     body.t-undertale .btn:hover { background: #facc15 !important; color: #000000 !important; }
-            /* Тема Deltarune (Menu / Cyber City) */
+            /* Тема Deltarune (плавная и строгая) */
       body.t-deltarune {
         background: #05020a !important;
         font-family: 'VT323', monospace !important;
@@ -208,9 +208,13 @@
         border-radius: 0 !important;
         box-shadow: none !important;
       }
+      body.t-deltarune .card, body.t-deltarune .dl-card, body.t-deltarune .btn, body.t-deltarune .q-btn, body.t-deltarune .tab-btn {
+        transition: background-color 0.35s ease, color 0.35s ease, border-color 0.35s ease, outline-color 0.35s ease, transform 0.25s ease !important;
+      }
       body.t-deltarune .card:hover, body.t-deltarune .dl-card:hover {
         border-color: #f472b6 !important;
         outline-color: #2dd4bf !important;
+        transform: translateY(-3px);
       }
       body.t-deltarune .logo span, body.t-deltarune h2, body.t-deltarune .prompt, body.t-deltarune code {
         color: #2dd4bf !important;
@@ -229,8 +233,8 @@
         box-shadow: none !important;
       }
       body.t-deltarune .btn:hover, body.t-deltarune .q-btn:hover {
-        background: #f472b6 !important;
-        color: #05020a !important;
+        background: rgba(244, 114, 182, 0.16) !important;
+        color: #f472b6 !important;
         border-color: #f472b6 !important;
       }
 </style>
