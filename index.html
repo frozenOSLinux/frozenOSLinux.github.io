@@ -650,8 +650,7 @@
   <script>
   (function() {
     const fixCss = document.createElement('style');
-        fixCss.textContent = `
-      /* Тема Undertale (Battle Box) */
+    fixCss.textContent = `
       body.t-undertale { background: #000000 !important; font-family: 'Press Start 2P', monospace !important; font-size: 0.72rem !important; line-height: 1.75 !important; }
       body.t-undertale::before { display: none !important; }
       body.t-undertale header { background: #000000 !important; border-bottom: 4px solid #ffffff !important; }
@@ -672,7 +671,6 @@
       body.t-undertale .btn:hover, body.t-undertale .q-btn:hover { background: #000000 !important; color: #facc15 !important; border-color: #facc15 !important; }
       body.t-undertale .btn:hover::before { content: "❤️ "; }
 
-      /* Тема Deltarune (Dark World) */
       body.t-deltarune { background: #0d0618 !important; font-family: 'VT323', monospace !important; font-size: 1.25rem !important; line-height: 1.5 !important; }
       body.t-deltarune::before {
         background: radial-gradient(circle at 25% 25%, rgba(168, 85, 247, 0.35), transparent 45%),
@@ -689,6 +687,21 @@
       }
       body.t-deltarune .btn:hover { background: #2dd4bf !important; color: #0d0618 !important; }
     `;
+    document.head.appendChild(fixCss);
+
+    window.setTheme = function(t) {
+      document.body.classList.remove('t-cyber', 't-matrix', 't-sunset', 't-undertale', 't-deltarune');
+      if (t) document.body.classList.add(t);
+      localStorage.setItem('fos-theme', t);
+    };
+
+    const s = document.getElementById('theme-sel');
+    if (s) {
+      s.onchange = function() { window.setTheme(this.value); };
+      const saved = localStorage.getItem('fos-theme');
+      if (saved) { s.value = saved; window.setTheme(saved); }
+    }
+  })();
 </script>
 </body>
 </html>
