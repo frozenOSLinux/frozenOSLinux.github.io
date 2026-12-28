@@ -766,9 +766,13 @@ body.t-deltarune * {
 </div>
 <div id="white-flash"></div>
 <audio id="stw-audio" src="save_the_world.mp3" loop preload="auto"></audio>
-<button id="music-btn" onclick="toggleMusic()" style="display:none; position:fixed; bottom:18px; right:18px; z-index:9999; background:#000; color:#facc15; border:3px solid #facc15; padding:8px 14px; font-family:'Press Start 2P',monospace; font-size:0.65rem; cursor:pointer;">
-  🔊 SAVE the World
-</button>
+<div id="music-player" style="display:none; position:fixed; bottom:18px; right:18px; z-index:9999; background:#000; color:#facc15; border:3px solid #facc15; padding:10px 14px; font-family:'Press Start 2P',monospace; font-size:0.62rem; flex-direction:column; gap:8px; min-width:250px; box-shadow:0 8px 25px rgba(0,0,0,0.85);">
+  <div style="display:flex; justify-content:space-between; align-items:center; gap:10px;">
+    <button id="music-btn" onclick="toggleMusic()" style="background:none; border:none; color:#facc15; font-family:inherit; font-size:inherit; cursor:pointer; padding:0;">🔊 SAVE the World</button>
+    <span id="music-time" style="color:#fff; font-size:0.55rem;">0:00 / 0:00</span>
+  </div>
+  <input id="music-seek" type="range" min="0" max="100" value="0" step="0.1" oninput="seekMusic(this.value)" style="width:100%; accent-color:#facc15; cursor:pointer; height:6px; background:#334155;">
+</div>
 
 <script>
   (function() {
@@ -789,7 +793,7 @@ body.t-deltarune * {
       }, 125);
     }
 
-    function triggerRefuse() {
+       function triggerRefuse() {
       const ov = document.getElementById('refuse-overlay');
       const soul = document.getElementById('refuse-soul');
       const txt = document.getElementById('refuse-text');
@@ -830,12 +834,11 @@ body.t-deltarune * {
                 flash.style.opacity = '0';
 
                 const audio = document.getElementById('stw-audio');
+                const player = document.getElementById('music-player');
                 const mBtn = document.getElementById('music-btn');
                 fadeInAudio(audio);
-                if (mBtn) {
-                  mBtn.style.display = 'block';
-                  mBtn.innerText = '🔊 SAVE the World';
-                }
+                if (player) player.style.display = 'flex';
+                if (mBtn) mBtn.innerText = '🔊 SAVE the World';
               }, 600);
             }, 400);
           }
@@ -856,6 +859,27 @@ body.t-deltarune * {
         mBtn.innerText = '🔇 Пауза';
       }
     };
+
+    window.seekMusic = function(val) {
+      const audio = document.getElementById('stw-audio');
+      if (audio && audio.duration) {
+        audio.currentTime = (val / 100) * audio.duration;
+      }
+    };
+
+    const stwEl = document.getElementById('stw-audio');
+    if (stwEl) {
+      stwEl.addEventListener('timeupdate', () => {
+        const seek = document.getElementById('music-seek');
+        const tEl = document.getElementById('music-time');
+        if (stwEl.duration) {
+          if (seek) seek.value = (stwEl.currentTime / stwEl.duration) * 100;
+          const fmt = s => Math.floor(s / 60) + ':' + String(Math.floor(s % 60)).padStart(2, '0');
+          if (tEl) tEl.innerText = fmt(stwEl.currentTime) + ' / ' + fmt(stwEl.duration);
+        }
+      });
+    }
+
 
     const prevExec = window.execCmd;
     window.execCmd = function(raw) {
