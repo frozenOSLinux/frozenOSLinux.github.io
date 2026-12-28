@@ -762,12 +762,14 @@ body.t-deltarune * {
 
 <script>
   (function() {
-    function triggerRefuse() {
+        function triggerRefuse() {
       const ov = document.getElementById('refuse-overlay');
       const soul = document.getElementById('refuse-soul');
       const txt = document.getElementById('refuse-text');
       if (!ov || !soul || !txt) return;
 
+      ov.style.transition = 'none';
+      ov.style.background = '#000000';
       ov.style.display = 'flex';
       soul.innerText = '💔';
       soul.classList.add('shake');
@@ -786,12 +788,24 @@ body.t-deltarune * {
           i++;
           if (i >= phrase.length) {
             clearInterval(typer);
+
+            // Белая вспышка после окончания печати
+            setTimeout(() => {
+              ov.style.background = '#ffffff';
+              txt.style.color = '#000000';
+              setTimeout(() => {
+                ov.style.transition = 'background 0.45s ease, opacity 0.45s ease';
+                ov.style.background = '#000000';
+                txt.style.color = '#ffffff';
+              }, 120);
+            }, 350);
+
             setTimeout(() => {
               ov.style.display = 'none';
               if (window.setTheme) window.setTheme('t-undertale');
               const sel = document.getElementById('theme-sel');
               if (sel) sel.value = 't-undertale';
-            }, 1800);
+            }, 1900);
           }
         }, 75);
       }, 1300);
