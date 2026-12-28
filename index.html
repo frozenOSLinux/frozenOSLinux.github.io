@@ -746,18 +746,25 @@ body.t-deltarune * {
     75% { transform: translate(-3px, -2px); }
   }
   #refuse-overlay {
-    position: fixed; inset: 0; background: #000000; z-index: 99999;
+    position: fixed; inset: 0; background: #000000; z-index: 99998;
     display: none; flex-direction: column; justify-content: center; align-items: center;
     font-family: 'Press Start 2P', monospace; color: #ffffff; text-align: center; padding: 20px;
   }
   #refuse-soul { font-size: 3.5rem; margin-bottom: 28px; transition: transform 0.3s ease; }
   #refuse-soul.shake { animation: shakeSoul 0.15s infinite; }
   #refuse-text { font-size: clamp(1rem, 3vw, 1.5rem); letter-spacing: 2px; min-height: 2em; }
+  #white-flash {
+    position: fixed; inset: 0; background: #ffffff; z-index: 99999;
+    opacity: 0; pointer-events: none;
+    transition: opacity 0.55s ease-in-out;
+  }
 </style>
 
 <div id="refuse-overlay">
   <div id="refuse-soul">💔</div>
   <div id="refuse-text"></div>
+</div>
+<div id="white-flash"></div>
 </div>
 
 <script>
