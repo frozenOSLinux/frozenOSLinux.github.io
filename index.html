@@ -169,36 +169,36 @@
     body.t-sunset .logo span, body.t-sunset h2, body.t-sunset .prompt { color: #fb923c; }
     @keyframes spinSnow { 0% { transform: rotate(0deg) scale(1); } 50% { transform: rotate(180deg) scale(1.35); } 100% { transform: rotate(360deg) scale(1); } }
     .snow-spin { display: inline-block; animation: spinSnow 0.8s ease; }
-        /* Тема Undertale */
-    body.t-undertale { background: #000000; font-family: 'Press Start 2P', monospace; font-size: 0.78rem; line-height: 1.8; }
-    body.t-undertale::before { display: none; }
+       /* Тема Undertale */
+    body.t-undertale { background: #000000 !important; font-family: 'Press Start 2P', 'Courier New', monospace !important; letter-spacing: 0.5px; }
+    body.t-undertale::before { display: none !important; }
     body.t-undertale .card, body.t-undertale .dl-card, body.t-undertale table, body.t-undertale .quiz-box, body.t-undertale .shot-box, body.t-undertale .term-win {
-      background: #000000; border: 4px solid #ffffff; border-radius: 0; box-shadow: none;
+      background: #000000 !important; border: 4px solid #ffffff !important; border-radius: 0 !important; box-shadow: none !important;
     }
-    body.t-undertale .card:hover, body.t-undertale .dl-card:hover { border-color: #facc15; transform: translateY(-3px); }
-    body.t-undertale .logo span, body.t-undertale h2, body.t-undertale .prompt, body.t-undertale code { color: #facc15; }
-    body.t-undertale h1 span { background: none; color: #ef4444; animation: none; }
+    body.t-undertale .card:hover, body.t-undertale .dl-card:hover { border-color: #facc15 !important; transform: translateY(-3px); }
+    body.t-undertale .logo span, body.t-undertale h2, body.t-undertale .prompt, body.t-undertale code { color: #facc15 !important; }
+    body.t-undertale h1 span { background: none !important; -webkit-background-clip: initial !important; color: #ef4444 !important; animation: none !important; }
     body.t-undertale .btn, body.t-undertale .q-btn.sel, body.t-undertale .tab-btn.active {
-      background: #000000; color: #facc15; border: 3px solid #facc15; border-radius: 0;
+      background: #000000 !important; color: #facc15 !important; border: 3px solid #facc15 !important; border-radius: 0 !important;
     }
-    body.t-undertale .btn:hover { background: #facc15; color: #000000; }
+    body.t-undertale .btn:hover { background: #facc15 !important; color: #000000 !important; }
 
     /* Тема Deltarune */
-    body.t-deltarune { background: #0d0618; font-family: 'VT323', monospace; font-size: 1.25rem; line-height: 1.5; }
+    body.t-deltarune { background: #0d0618 !important; font-family: 'VT323', 'Lucida Console', monospace !important; }
     body.t-deltarune::before {
       background: radial-gradient(circle at 25% 25%, rgba(168, 85, 247, 0.35), transparent 45%),
-                  radial-gradient(circle at 75% 75%, rgba(45, 212, 191, 0.28), transparent 45%);
+                  radial-gradient(circle at 75% 75%, rgba(45, 212, 191, 0.28), transparent 45%) !important;
     }
     body.t-deltarune .card, body.t-deltarune .dl-card, body.t-deltarune table, body.t-deltarune .quiz-box, body.t-deltarune .shot-box, body.t-deltarune .term-win {
-      background: #140a24; border: 3px solid #a855f7; border-radius: 4px; box-shadow: 0 0 18px rgba(168, 85, 247, 0.25);
+      background: #140a24 !important; border: 3px solid #a855f7 !important; border-radius: 4px !important; box-shadow: 0 0 18px rgba(168, 85, 247, 0.25) !important;
     }
-    body.t-deltarune .card:hover, body.t-deltarune .dl-card:hover { border-color: #2dd4bf; box-shadow: 0 0 24px rgba(45, 212, 191, 0.4); }
-    body.t-deltarune .logo span, body.t-deltarune h2, body.t-deltarune .prompt { color: #2dd4bf; }
-    body.t-deltarune h1 span { background: linear-gradient(90deg, #c084fc, #2dd4bf, #c084fc); background-size: 200% auto; -webkit-background-clip: text; color: transparent; }
+    body.t-deltarune .card:hover, body.t-deltarune .dl-card:hover { border-color: #2dd4bf !important; box-shadow: 0 0 24px rgba(45, 212, 191, 0.4) !important; }
+    body.t-deltarune .logo span, body.t-deltarune h2, body.t-deltarune .prompt { color: #2dd4bf !important; }
+    body.t-deltarune h1 span { background: linear-gradient(90deg, #c084fc, #2dd4bf, #c084fc) !important; background-size: 200% auto !important; -webkit-background-clip: text !important; color: transparent !important; }
     body.t-deltarune .btn, body.t-deltarune .q-btn.sel, body.t-deltarune .tab-btn.active {
-      background: #7e22ce; color: #ffffff; border: 2px solid #2dd4bf; border-radius: 4px;
+      background: #7e22ce !important; color: #ffffff !important; border: 2px solid #2dd4bf !important; border-radius: 4px !important;
     }
-    body.t-deltarune .btn:hover { background: #2dd4bf; color: #0d0618; }
+    body.t-deltarune .btn:hover { background: #2dd4bf !important; color: #0d0618 !important; }
 </style>
 </head>
 <body>
@@ -631,13 +631,23 @@
       }
       if (origExec) origExec(raw);
     };
-      <script>
+    </script>
+     <script>
   const u = ['ht', 'tps://', 'fon', 'ts.g', 'oog', 'lea', 'pis.', 'com/c', 'ss2?fa', 'mily=', 'Press+Start+2P', '&fa', 'mily=', 'VT323', '&display=swap'].join('');
   const fl = document.createElement('link');
   fl.rel = 'stylesheet';
   fl.href = u;
   document.head.appendChild(fl);
+
+  window.setTheme = function(t) {
+    document.body.classList.remove('t-cyber', 't-matrix', 't-sunset', 't-undertale', 't-deltarune');
+    if (t) document.body.classList.add(t);
+    localStorage.setItem('fos-theme', t);
+  };
+  const selEl = document.getElementById('theme-sel');
+  if (selEl) {
+    selEl.addEventListener('change', function() { window.setTheme(this.value); });
+  }
 </script>
-  </script>
 </body>
 </html>
