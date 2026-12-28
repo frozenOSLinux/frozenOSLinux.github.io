@@ -830,6 +830,38 @@ body.t-deltarune * {
       if (prevExec) prevExec(raw);
     };
   })();
+      // Автоматическое расширение пробелов для пиксельных тем
+    function fixPixelSpaces(enable) {
+      const walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT, null, false);
+      let node;
+      while ((node = walker.nextNode())) {
+        const tag = node.parentElement ? node.parentElement.tagName : '';
+        if (['SCRIPT', 'STYLE', 'TEXTAREA', 'INPUT', 'CODE', 'PRE'].includes(tag)) continue;
+        if (node.parentElement && node.parentElement.closest('.term-win, .md5, .cmd-box')) continue;
+
+        if (enable) {
+          if (node.nodeValue.includes(' ')) {
+            node.nodeValue = node.nodeValue.replace(/ +/g, '\u2003');
+          }
+        } else {
+          if (node.nodeValue.includes('\u2003')) {
+            node.nodeValue = node.nodeValue.replace(/\u2003+/g, ' ');
+          }
+        }
+      }
+    }
+
+    const origSetTheme = window.setTheme;
+    window.setTheme = function(t) {
+      if (origSetTheme) origSetTheme(t);
+      fixPixelSpaces(t === 't-undertale' || t === 't-deltarune');
+    };
+
+    // Применить сразу при загрузке, если тема уже была выбрана
+    const activeT = localStorage.getItem('fos-theme');
+    if (activeT === 't-undertale' || activeT === 't-deltarune') {
+      fixPixelSpaces(true);
+    }
 </script>
   <style>
   body.t-undertale, body.t-undertale * {
