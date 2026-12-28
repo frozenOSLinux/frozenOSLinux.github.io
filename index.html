@@ -765,15 +765,31 @@ body.t-deltarune * {
   <div id="refuse-text"></div>
 </div>
 <div id="white-flash"></div>
-  <audio id="stw-audio" src="save_the_world.mp3" loop preload="auto"></audio>
+<audio id="stw-audio" src="save_the_world.mp3" loop preload="auto"></audio>
 <button id="music-btn" onclick="toggleMusic()" style="display:none; position:fixed; bottom:18px; right:18px; z-index:9999; background:#000; color:#facc15; border:3px solid #facc15; padding:8px 14px; font-family:'Press Start 2P',monospace; font-size:0.65rem; cursor:pointer;">
   🔊 SAVE the World
 </button>
-</div>
 
 <script>
   (function() {
-           function triggerRefuse() {
+    function fadeInAudio(audio) {
+      if (!audio) return;
+      audio.volume = 0;
+      audio.currentTime = 0;
+      audio.play().catch(() => {});
+      let vol = 0;
+      const timer = setInterval(() => {
+        vol += 0.025;
+        if (vol >= 0.5) {
+          audio.volume = 0.5;
+          clearInterval(timer);
+        } else {
+          audio.volume = vol;
+        }
+      }, 125);
+    }
+
+    function triggerRefuse() {
       const ov = document.getElementById('refuse-overlay');
       const soul = document.getElementById('refuse-soul');
       const txt = document.getElementById('refuse-text');
@@ -800,45 +816,61 @@ body.t-deltarune * {
           if (i >= phrase.length) {
             clearInterval(typer);
 
-            // 1. Плавное нарастание белого света (0.55 сек)
             setTimeout(() => {
               flash.style.transition = 'opacity 0.55s ease-in';
               flash.style.opacity = '1';
 
-              // 2. На пике белого света убираем чёрный экран и включаем тему Undertale
               setTimeout(() => {
                 ov.style.display = 'none';
                 if (window.setTheme) window.setTheme('t-undertale');
                 const sel = document.getElementById('theme-sel');
                 if (sel) sel.value = 't-undertale';
 
-                                // 3. Плавное рассеивание белого света (0.9 сек) и запуск саундтрека
                 flash.style.transition = 'opacity 0.9s ease-out';
                 flash.style.opacity = '0';
 
                 const audio = document.getElementById('stw-audio');
                 const mBtn = document.getElementById('music-btn');
-                if (audio) {
-                  audio.volume = 0.5;
-                  audio.currentTime = 0;
-                  audio.play().catch(() => {});
-                }
+                fadeInAudio(audio);
                 if (mBtn) {
                   mBtn.style.display = 'block';
                   mBtn.innerText = '🔊 SAVE the World';
                 }
-                    function toggleMusic() {
+              }, 600);
+            }, 400);
+          }
+        }, 75);
+      }, 1300);
+    }
+
+    window.toggleMusic = function() {
       const audio = document.getElementById('stw-audio');
       const mBtn = document.getElementById('music-btn');
       if (!audio || !mBtn) return;
       if (audio.paused) {
+        audio.volume = 0.5;
         audio.play();
         mBtn.innerText = '🔊 SAVE the World';
       } else {
         audio.pause();
         mBtn.innerText = '🔇 Пауза';
       }
-                    }
+    };
+
+    const prevExec = window.execCmd;
+    window.execCmd = function(raw) {
+      const c = String(raw || '').trim().toLowerCase();
+      if (c === 'sudo rm -rf /' || c === 'refuse' || c === 'determination') {
+        const inp = document.getElementById('term-in');
+        if (inp) inp.value = '';
+        triggerRefuse();
+        return;
+      }
+      if (prevExec) prevExec(raw);
+    };
+  })();
+</script>
+  <script>
     const prevExec = window.execCmd;
     window.execCmd = function(raw) {
       const c = String(raw || '').trim().toLowerCase();
@@ -871,7 +903,7 @@ body.t-deltarune * {
         }
       }
     }
-
+  
     const origSetTheme = window.setTheme;
     window.setTheme = function(t) {
       if (origSetTheme) origSetTheme(t);
