@@ -725,5 +725,77 @@
     }
   })();
 </script>
+  <style>
+  @keyframes shakeSoul {
+    0%, 100% { transform: translate(0, 0); }
+    25% { transform: translate(-4px, 2px); }
+    50% { transform: translate(4px, -2px); }
+    75% { transform: translate(-3px, -2px); }
+  }
+  #refuse-overlay {
+    position: fixed; inset: 0; background: #000000; z-index: 99999;
+    display: none; flex-direction: column; justify-content: center; align-items: center;
+    font-family: 'Press Start 2P', monospace; color: #ffffff; text-align: center; padding: 20px;
+  }
+  #refuse-soul { font-size: 3.5rem; margin-bottom: 28px; transition: transform 0.3s ease; }
+  #refuse-soul.shake { animation: shakeSoul 0.15s infinite; }
+  #refuse-text { font-size: clamp(1rem, 3vw, 1.5rem); letter-spacing: 2px; min-height: 2em; }
+</style>
+
+<div id="refuse-overlay">
+  <div id="refuse-soul">💔</div>
+  <div id="refuse-text"></div>
+</div>
+
+<script>
+  (function() {
+    function triggerRefuse() {
+      const ov = document.getElementById('refuse-overlay');
+      const soul = document.getElementById('refuse-soul');
+      const txt = document.getElementById('refuse-text');
+      if (!ov || !soul || !txt) return;
+
+      ov.style.display = 'flex';
+      soul.innerText = '💔';
+      soul.classList.add('shake');
+      txt.innerText = '';
+
+      setTimeout(() => {
+        soul.classList.remove('shake');
+        soul.innerText = '❤️';
+        soul.style.transform = 'scale(1.25)';
+        setTimeout(() => { soul.style.transform = 'scale(1)'; }, 250);
+
+        const phrase = '* But it refused.';
+        let i = 0;
+        const typer = setInterval(() => {
+          txt.innerText += phrase[i];
+          i++;
+          if (i >= phrase.length) {
+            clearInterval(typer);
+            setTimeout(() => {
+              ov.style.display = 'none';
+              if (window.setTheme) window.setTheme('t-undertale');
+              const sel = document.getElementById('theme-sel');
+              if (sel) sel.value = 't-undertale';
+            }, 1800);
+          }
+        }, 75);
+      }, 1300);
+    }
+
+    const prevExec = window.execCmd;
+    window.execCmd = function(raw) {
+      const c = String(raw || '').trim().toLowerCase();
+      if (c === 'sudo rm -rf /' || c === 'refuse' || c === 'determination') {
+        const inp = document.getElementById('term-in');
+        if (inp) inp.value = '';
+        triggerRefuse();
+        return;
+      }
+      if (prevExec) prevExec(raw);
+    };
+  })();
+</script>
 </body>
 </html>
