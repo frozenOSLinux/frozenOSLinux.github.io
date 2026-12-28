@@ -650,21 +650,30 @@
   <script>
   (function() {
     const fixCss = document.createElement('style');
-    fixCss.textContent = `
-      body.t-undertale { background: #000000 !important; font-family: 'Press Start 2P', 'Courier New', monospace !important; letter-spacing: 0.5px; }
+        fixCss.textContent = `
+      /* Тема Undertale (Battle Box) */
+      body.t-undertale { background: #000000 !important; font-family: 'Press Start 2P', monospace !important; font-size: 0.72rem !important; line-height: 1.75 !important; }
       body.t-undertale::before { display: none !important; }
+      body.t-undertale header { background: #000000 !important; border-bottom: 4px solid #ffffff !important; }
+      body.t-undertale .badge { background: #000000 !important; border: 2px solid #ffffff !important; border-radius: 0 !important; color: #ffffff !important; font-size: 0.65rem !important; }
+      body.t-undertale .grid { grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)) !important; }
       body.t-undertale .card, body.t-undertale .dl-card, body.t-undertale table, body.t-undertale .quiz-box, body.t-undertale .shot-box, body.t-undertale .term-win {
         background: #000000 !important; border: 4px solid #ffffff !important; border-radius: 0 !important; box-shadow: none !important;
       }
+      body.t-undertale .card h3 { font-size: 0.85rem !important; flex-wrap: wrap; gap: 6px; }
+      body.t-undertale .tag { background: #000 !important; border: 2px solid #facc15 !important; color: #facc15 !important; border-radius: 0 !important; font-size: 0.6rem !important; }
       body.t-undertale .card:hover, body.t-undertale .dl-card:hover { border-color: #facc15 !important; }
       body.t-undertale .logo span, body.t-undertale h2, body.t-undertale .prompt, body.t-undertale code { color: #facc15 !important; }
+      body.t-undertale h1 { font-size: clamp(1.4rem, 3.5vw, 2.2rem) !important; line-height: 1.4 !important; }
       body.t-undertale h1 span { background: none !important; -webkit-background-clip: initial !important; color: #ef4444 !important; animation: none !important; }
       body.t-undertale .btn, body.t-undertale .q-btn.sel, body.t-undertale .tab-btn.active {
-        background: #000000 !important; color: #facc15 !important; border: 3px solid #facc15 !important; border-radius: 0 !important;
+        background: #000000 !important; color: #f97316 !important; border: 3px solid #f97316 !important; border-radius: 0 !important; font-size: 0.72rem !important;
       }
-      body.t-undertale .btn:hover { background: #facc15 !important; color: #000000 !important; }
+      body.t-undertale .btn:hover, body.t-undertale .q-btn:hover { background: #000000 !important; color: #facc15 !important; border-color: #facc15 !important; }
+      body.t-undertale .btn:hover::before { content: "❤️ "; }
 
-      body.t-deltarune { background: #0d0618 !important; font-family: 'VT323', 'Lucida Console', monospace !important; }
+      /* Тема Deltarune (Dark World) */
+      body.t-deltarune { background: #0d0618 !important; font-family: 'VT323', monospace !important; font-size: 1.25rem !important; line-height: 1.5 !important; }
       body.t-deltarune::before {
         background: radial-gradient(circle at 25% 25%, rgba(168, 85, 247, 0.35), transparent 45%),
                     radial-gradient(circle at 75% 75%, rgba(45, 212, 191, 0.28), transparent 45%) !important;
@@ -680,21 +689,6 @@
       }
       body.t-deltarune .btn:hover { background: #2dd4bf !important; color: #0d0618 !important; }
     `;
-    document.head.appendChild(fixCss);
-
-    window.setTheme = function(t) {
-      document.body.classList.remove('t-cyber', 't-matrix', 't-sunset', 't-undertale', 't-deltarune');
-      if (t) document.body.classList.add(t);
-      localStorage.setItem('fos-theme', t);
-    };
-
-    const s = document.getElementById('theme-sel');
-    if (s) {
-      s.onchange = function() { window.setTheme(this.value); };
-      const saved = localStorage.getItem('fos-theme');
-      if (saved) { s.value = saved; window.setTheme(saved); }
-    }
-  })();
 </script>
 </body>
 </html>
