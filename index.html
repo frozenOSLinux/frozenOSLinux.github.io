@@ -474,7 +474,13 @@ body.t-deltarune * {
     </div>
   </div>
 
-  <footer>frozenOS NEXT • Кастомный дистрибутив Linux</footer>
+    <footer>
+    frozenOS NEXT • Кастомный дистрибутив Linux • Автор: <a id="tg-foot" href="#" target="_blank" style="color: #38bdf8;">@ultimatechara</a>
+    <div style="margin-top: 12px;">
+      <img id="hits-badge" src="" alt="Счётчик визитов">
+    </div>
+  </footer>
+
 
   <script>
     function copy(id, btn) {
@@ -939,6 +945,10 @@ body.t-deltarune * {
     if (activeT === 't-undertale' || activeT === 't-deltarune') {
       fixPixelSpaces(true);
     }
+      const tgF = document.getElementById('tg-foot');
+  if (tgF) tgF.href = 'https://t' + '.me/ultimatechara';
+  const hb = document.getElementById('hits-badge');
+  if (hb) hb.src = 'https://hits' + '.sh/frozenoslinux.github.io.svg?label=Просмотры&color=0284c7&labelColor=0f172a';
 </script>
   <style>
   body.t-undertale, body.t-undertale * {
