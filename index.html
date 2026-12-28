@@ -769,18 +769,18 @@ body.t-deltarune * {
 
 <script>
   (function() {
-        function triggerRefuse() {
+           function triggerRefuse() {
       const ov = document.getElementById('refuse-overlay');
       const soul = document.getElementById('refuse-soul');
       const txt = document.getElementById('refuse-text');
-      if (!ov || !soul || !txt) return;
+      const flash = document.getElementById('white-flash');
+      if (!ov || !soul || !txt || !flash) return;
 
-      ov.style.transition = 'none';
-      ov.style.background = '#000000';
       ov.style.display = 'flex';
       soul.innerText = '💔';
       soul.classList.add('shake');
       txt.innerText = '';
+      flash.style.opacity = '0';
 
       setTimeout(() => {
         soul.classList.remove('shake');
@@ -796,23 +796,23 @@ body.t-deltarune * {
           if (i >= phrase.length) {
             clearInterval(typer);
 
-            // Белая вспышка после окончания печати
+            // 1. Плавное нарастание белого света (0.55 сек)
             setTimeout(() => {
-              ov.style.background = '#ffffff';
-              txt.style.color = '#000000';
-              setTimeout(() => {
-                ov.style.transition = 'background 0.45s ease, opacity 0.45s ease';
-                ov.style.background = '#000000';
-                txt.style.color = '#ffffff';
-              }, 120);
-            }, 350);
+              flash.style.transition = 'opacity 0.55s ease-in';
+              flash.style.opacity = '1';
 
-            setTimeout(() => {
-              ov.style.display = 'none';
-              if (window.setTheme) window.setTheme('t-undertale');
-              const sel = document.getElementById('theme-sel');
-              if (sel) sel.value = 't-undertale';
-            }, 1900);
+              // 2. На пике белого света убираем чёрный экран и включаем тему Undertale
+              setTimeout(() => {
+                ov.style.display = 'none';
+                if (window.setTheme) window.setTheme('t-undertale');
+                const sel = document.getElementById('theme-sel');
+                if (sel) sel.value = 't-undertale';
+
+                // 3. Плавное рассеивание белого света (0.9 сек)
+                flash.style.transition = 'opacity 0.9s ease-out';
+                flash.style.opacity = '0';
+              }, 600);
+            }, 400);
           }
         }, 75);
       }, 1300);
