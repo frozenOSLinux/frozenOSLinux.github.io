@@ -1651,6 +1651,88 @@ body.t-deltarune * {
       }, 250);
     };
   })();
+    (function() {
+    const trackList = [
+      { name: 'SAVE the World', src: 'save_the_world.mp3', color: '#facc15' },
+      { name: 'BIG SHOT', src: 'deltarune.mp3', color: '#2dd4bf' }
+    ];
+    let currentTrack = 0;
+
+    window.playTrack = function(idx) {
+      currentTrack = idx;
+      const audio = document.getElementById('stw-audio');
+      const player = document.getElementById('music-player');
+      const mBtn = document.getElementById('music-btn');
+      const seek = document.getElementById('music-seek');
+      if (!audio || !player || !mBtn) return;
+
+      audio.src = trackList[idx].src;
+      audio.volume = 0;
+      audio.currentTime = 0;
+      audio.play().catch(e => console.log('Audio blocked:', e));
+
+      let vol = 0;
+      const timer = setInterval(() => {
+        vol += 0.025;
+        if (vol >= 0.5) { audio.volume = 0.5; clearInterval(timer); }
+        else { audio.volume = vol; }
+      }, 125);
+
+      player.style.display = 'flex';
+      player.style.borderColor = trackList[idx].color;
+      mBtn.style.color = trackList[idx].color;
+      mBtn.innerText = '🔊 ' + trackList[idx].name;
+      if (seek) seek.style.accentColor = trackList[idx].color;
+    };
+
+    window.switchTrack = function() {
+      window.playTrack((currentTrack + 1) % trackList.length);
+    };
+
+    window.toggleMusic = function() {
+      const audio = document.getElementById('stw-audio');
+      const mBtn = document.getElementById('music-btn');
+      if (!audio || !mBtn) return;
+      if (audio.paused) {
+        audio.volume = 0.5;
+        audio.play();
+        mBtn.innerText = '🔊 ' + trackList[currentTrack].name;
+      } else {
+        audio.pause();
+        mBtn.innerText = '🔇 Пауза';
+      }
+    };
+
+    function runFountain() {
+      const ff = document.getElementById('fountain-flash');
+      if (ff) {
+        ff.style.transition = 'opacity 0.6s ease-in';
+        ff.style.opacity = '1';
+      }
+      setTimeout(() => {
+        if (window.setTheme) window.setTheme('t-deltarune');
+        const sel = document.getElementById('theme-sel');
+        if (sel) sel.value = 't-deltarune';
+        if (ff) {
+          ff.style.transition = 'opacity 1s ease-out';
+          ff.style.opacity = '0';
+        }
+        window.playTrack(1);
+      }, 650);
+    }
+
+    const oldExec = window.execCmd;
+    window.execCmd = function(raw) {
+      const cmd = String(raw || '').trim().toLowerCase();
+      if (cmd === 'fountain' || cmd === 'dark fountain' || cmd === 'deltarune' || cmd === 'big shot') {
+        const inp = document.getElementById('term-in');
+        if (inp) inp.value = '';
+        runFountain();
+        return;
+      }
+      if (oldExec) oldExec(raw);
+    };
+  })();
 </script>
 </body>
 </html>
