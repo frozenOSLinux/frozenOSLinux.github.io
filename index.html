@@ -1514,6 +1514,85 @@ body.t-deltarune * {
     const hb = document.getElementById('hits-badge');
     if (hb) hb.src = 'https://hits' + '.sh/frozenoslinux.github.io.svg?label=Views&color=0284c7&labelColor=0f172a';
   })();
+  (function() {
+    const shotsData = [
+      {
+        img: "screenshots/gnome.png",
+        ru: "GNOME Wayland — чистый рабочий стол с Extension Manager и GNOME Tweaks",
+        en: "GNOME Wayland — clean desktop with Extension Manager and GNOME Tweaks"
+      },
+      {
+        img: "screenshots/kde.png",
+        ru: "KDE Plasma — классический интерфейс с Dolphin, Konsole и гибкой настройкой",
+        en: "KDE Plasma — classic interface with Dolphin, Konsole, and deep customization"
+      },
+      {
+        img: "screenshots/hyprland.png",
+        ru: "Hyprland — динамический тайлинг с анимациями, fastfetch и btop",
+        en: "Hyprland — dynamic tiling with animations, fastfetch, and btop"
+      },
+      {
+        img: "screenshots/niri.png",
+        ru: "Niri + DankMaterialShell — скроллируемый тайлинг и современная панель",
+        en: "Niri + DankMaterialShell — scrollable tiling and modern shell"
+      }
+    ];
+    let curShotIdx = 0;
+
+    window.setShot = function(idx, btn) {
+      curShotIdx = idx;
+      document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+      if (btn) btn.classList.add('active');
+      const img = document.getElementById('shot-img');
+      if (img) {
+        img.style.display = 'block';
+        img.src = shotsData[idx].img;
+      }
+      const cap = document.getElementById('shot-cap');
+      const lang = localStorage.getItem('lang') || 'ru';
+      if (cap) {
+        cap.innerText = lang === 'en' ? shotsData[idx].en : shotsData[idx].ru;
+      }
+      if (typeof fixPixelSpaces === 'function') {
+        const t = localStorage.getItem('fos-theme');
+        if (t === 't-undertale' || t === 't-deltarune') fixPixelSpaces(true);
+      }
+    };
+
+    function fixChangelogAndShot(lang) {
+      document.querySelectorAll('.card p').forEach(p => {
+        const txt = p.innerText.replace(/[\s\u2003\u2002]+/g, ' ').trim();
+        if (lang === 'en') {
+          if (txt.includes('Выпущены две редакции:')) {
+            if (!p.dataset.ruLog) p.dataset.ruLog = p.innerHTML;
+            p.innerHTML = "• Released two editions: Ubuntu 26.04 LTS & Fedora Silverblue.<br>• Bundled 4 environments (GNOME, KDE, Hyprland, Niri + DMS).<br>• Integrated NVIDIA 620-open modules & AMD microcode.<br>• Removed Firefox Snap & LibreOffice, added native Chromium.";
+          }
+        } else if (p.dataset.ruLog) {
+          p.innerHTML = p.dataset.ruLog;
+        }
+      });
+
+      const cap = document.getElementById('shot-cap');
+      if (cap && shotsData[curShotIdx]) {
+        cap.innerText = lang === 'en' ? shotsData[curShotIdx].en : shotsData[curShotIdx].ru;
+      }
+
+      if (typeof fixPixelSpaces === 'function') {
+        const t = localStorage.getItem('fos-theme');
+        if (t === 't-undertale' || t === 't-deltarune') fixPixelSpaces(true);
+      }
+    }
+
+    const prevApp2 = window.applyLang;
+    window.applyLang = function(lang) {
+      if (prevApp2) prevApp2(lang);
+      setTimeout(() => fixChangelogAndShot(lang), 240);
+    };
+
+    if (localStorage.getItem('lang') === 'en') {
+      fixChangelogAndShot('en');
+    }
+  })();
 </script>
 </body>
 </html>
