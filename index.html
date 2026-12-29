@@ -1439,6 +1439,81 @@ body.t-deltarune * {
     if (lBtn) lBtn.onclick = window.toggleLang;
     if (localStorage.getItem('lang') === 'en') window.applyLang('en');
   })();
+  (function() {
+    const missingExact = {
+      "Динамический тайлинговый Wayland-композитор с плавными анимациями, Wayland и порталами.": "Dynamic tiling Wayland compositor with smooth animations, Wayland, and portals.",
+      "Драйверы и базовые программы работают сразу после установки без подключения к сети.": "Drivers and essential tools work out of the box right after installation without internet access.",
+      "🎮 Драйверы и оборудование": "🎮 Drivers & Hardware",
+      "🌐 Браузер без Snap": "🌐 Snap-Free Browser",
+      "⚛️ Особенности Silverblue": "⚛️ Silverblue Features",
+      "Сравнение параметров обоих образов. Для записи на флешку используйте Ventoy, Rufus или Fedora Media Writer.": "Comparison of both images. Use Ventoy, Rufus, or Fedora Media Writer to flash onto a USB drive.",
+      "База системы": "System Base",
+      "Модель обновлений": "Update Model",
+      "Ядро и графика": "Kernel & Graphics",
+      "Свежее ядро Fedora, Mesa/Vulkan, Wayland-стек": "Latest Fedora kernel, Mesa/Vulkan, Wayland stack",
+      "Установка программ": "App Installation",
+      "Btrfs по умолчанию (с поддержкой снапшотов)": "Btrfs by default (with snapshot support)",
+      "Системные требования": "System Requirements",
+      "От 4–6 ГБ ОЗУ, от 25 ГБ на диске, GPU с OpenGL 3.3 / Vulkan": "4–6 GB+ RAM, 25 GB+ storage, GPU with OpenGL 3.3 / Vulkan",
+      "От 4 ГБ ОЗУ, от 20–25 ГБ на диске, GPU с OpenGL 3.3 / Vulkan": "4 GB+ RAM, 20–25 GB+ storage, GPU with OpenGL 3.3 / Vulkan",
+      "Выберите подходящую редакцию. Перед записью на флешку рекомендуется сверить контрольную сумму MD5.": "Choose the right edition. Verifying the MD5 checksum before flashing to USB is recommended.",
+      "Зеркало:": "Mirror:",
+      "открыть на Google Диске": "open on Google Drive",
+      "открыть на Pixeldrain": "open on Pixeldrain"
+    };
+
+    const missingHtml = [
+      ["Открытые модули ядра NVIDIA", "Open NVIDIA kernel modules (<code>620-open</code> with <code>modeset=1</code> & <code>fbdev=1</code>), AMD microcode, Mesa/Vulkan stack, and <code>open-vm-tools</code> for VMware."],
+      ["Из Ubuntu-редакции вырезаны", "LibreOffice and Firefox Snap are stripped from the Ubuntu edition, replaced with native <code>.deb</code> Chromium."],
+      ["Монитор", "<code>btop</code> monitor, <code>fastfetch</code> system info, <code>ncdu</code> disk analyzer, GParted, <code>Timeshift</code> backups, and <code>gdebi</code> installer."],
+      ["Атомарная редакция на базе Fedora Silverblue использует", "Atomic edition based on Fedora Silverblue uses an immutable root (<code>ostree</code>), safe update rollbacks on reboot, and app isolation via Flatpak and Toolbox."],
+      ["Классическая (", "Classic (<code>apt</code> + <code>dpkg</code>)"],
+      ["Атомарная с неизменяемым корнем", "Atomic with immutable root (<code>rpm-ostree</code>)"],
+      ["Нативные", "Native <code>.deb</code>, Flatpak, AppImage (no Snap)"],
+      ["Flatpak (Flathub), контейнеры", "Flatpak (Flathub), Toolbox/Distrobox containers, <code>rpm-ostree</code> layers"],
+      ["Выпущены две редакции:", "• Released two editions: Ubuntu 26.04 LTS & Fedora Silverblue.<br>• Bundled 4 environments (GNOME, KDE, Hyprland, Niri + DMS).<br>• Integrated NVIDIA 620-open modules & AMD microcode.<br>• Removed Firefox Snap & LibreOffice, added native Chromium."],
+      ["Классическая редакция на базе Ubuntu", "Classic edition based on Ubuntu 26.04 (Kernel 7.0.0-48-generic) with all four desktop environments and drivers included."],
+      ["Атомарная редакция (", "Atomic edition (<code>frozenos-next-x86_64.iso</code>) with immutable root filesystem <code>rpm-ostree</code> and latest Fedora stack."]
+    ];
+
+    function translateRest(lang) {
+      if (typeof fixPixelSpaces === 'function') fixPixelSpaces(false);
+
+      document.querySelectorAll('p, td, th, h3, span, a').forEach(el => {
+        const cleanTxt = el.innerText.replace(/\s+/g, ' ').trim();
+        if (lang === 'en') {
+          if (!el.dataset.ruRestHtml) el.dataset.ruRestHtml = el.innerHTML;
+          for (const [prefix, enHtml] of missingHtml) {
+            if (cleanTxt.startsWith(prefix)) { el.innerHTML = enHtml; return; }
+          }
+          if (missingExact[cleanTxt] && el.children.length === 0) {
+            el.innerText = missingExact[cleanTxt];
+          }
+        } else if (el.dataset.ruRestHtml) {
+          el.innerHTML = el.dataset.ruRestHtml;
+        }
+      });
+
+      const activeT = localStorage.getItem('fos-theme');
+      if (typeof fixPixelSpaces === 'function' && (activeT === 't-undertale' || activeT === 't-deltarune')) {
+        fixPixelSpaces(true);
+      }
+    }
+
+    const prevApp = window.applyLang;
+    window.applyLang = function(lang) {
+      if (prevApp) prevApp(lang);
+      setTimeout(() => translateRest(lang), 230);
+    };
+
+    if (localStorage.getItem('lang') === 'en') {
+      translateRest('en');
+    }
+
+    // Заодно обновляем счётчик просмотров под новый домен frozenoslinux.github.io
+    const hb = document.getElementById('hits-badge');
+    if (hb) hb.src = 'https://hits' + '.sh/frozenoslinux.github.io.svg?label=Views&color=0284c7&labelColor=0f172a';
+  })();
 </script>
 </body>
 </html>
