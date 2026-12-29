@@ -1211,6 +1211,52 @@ body.t-deltarune * {
       window.applyLang('en');
     }
   })();
+          (function() {
+    const langStyle = document.createElement('style');
+    langStyle.textContent = `
+      body.lang-fading h1, body.lang-fading h2, body.lang-fading h3,
+      body.lang-fading p, body.lang-fading td, body.lang-fading th,
+      body.lang-fading li, body.lang-fading .badge, body.lang-fading .quiz-q,
+      body.lang-fading .q-btn, body.lang-fading .btn, body.lang-fading .links a {
+        opacity: 0 !important;
+        transform: translateY(-6px) !important;
+        filter: blur(3px) !important;
+      }
+      h1, h2, h3, p, td, th, li, .badge, .quiz-q, .q-btn, .btn, .links a {
+        transition: opacity 0.25s ease, transform 0.25s ease, filter 0.25s ease, background-color 0.3s ease, border-color 0.3s ease, color 0.3s ease;
+      }
+      #lang-btn {
+        transition: transform 0.35s cubic-bezier(0.34, 1.56, 0.64, 1), background-color 0.25s ease, color 0.25s ease !important;
+      }
+      #lang-btn.spin {
+        transform: rotateY(180deg) scale(1.12);
+      }
+    `;
+    document.head.appendChild(langStyle);
+
+    const realApply = window.applyLang;
+    let firstLoad = true;
+
+    window.applyLang = function(lang) {
+      if (firstLoad) {
+        firstLoad = false;
+        if (realApply) realApply(lang);
+        return;
+      }
+
+      const btn = document.getElementById('lang-btn');
+      if (btn) {
+        btn.classList.add('spin');
+        setTimeout(() => btn.classList.remove('spin'), 350);
+      }
+
+      document.body.classList.add('lang-fading');
+      setTimeout(() => {
+        if (realApply) realApply(lang);
+        document.body.classList.remove('lang-fading');
+      }, 220);
+    };
+  })();
 </script>
 </body>
 </html>
