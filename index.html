@@ -1593,6 +1593,64 @@ body.t-deltarune * {
       fixChangelogAndShot('en');
     }
   })();
+  (function() {
+    window.pick = function(btn, q, val) {
+      btn.parentElement.querySelectorAll('.q-btn').forEach(b => b.classList.remove('sel'));
+      btn.classList.add('sel');
+      window.ans = window.ans || {};
+      window.ans[q] = val;
+
+      if (window.ans.gpu && window.ans.use && window.ans.ui) {
+        const lang = localStorage.getItem('lang') || 'ru';
+        const isUbuntu = window.ans.gpu === 'nvidia' || window.ans.use === 'stable';
+        const ed = isUbuntu ? 'Ubuntu 26.04 LTS Edition' : 'Fedora Silverblue Edition';
+
+        let de, extra;
+        if (lang === 'en') {
+          de = window.ans.ui === 'tiling'
+            ? (window.ans.gpu === 'vm' ? 'Niri + DMS (enable 3D acceleration in VM)' : 'Hyprland or Niri + DMS')
+            : (window.ans.use === 'atomic' ? 'GNOME Wayland' : 'KDE Plasma or GNOME');
+          extra = window.ans.gpu === 'nvidia'
+            ? 'Ubuntu edition includes pre-installed NVIDIA 620-open modules and configured Wayland.'
+            : 'Ready to boot and use right after flashing to USB.';
+          document.getElementById('res-title').innerText = `✨ Your ideal choice: ${ed}`;
+          document.getElementById('res-desc').innerText = `Recommended session at login: ${de}. ${extra}`;
+        } else {
+          de = window.ans.ui === 'tiling'
+            ? (window.ans.gpu === 'vm' ? 'Niri + DMS (не забудьте 3D-ускорение в ВМ)' : 'Hyprland или Niri + DMS')
+            : (window.ans.use === 'atomic' ? 'GNOME Wayland' : 'KDE Plasma или GNOME');
+          extra = window.ans.gpu === 'nvidia'
+            ? 'В Ubuntu-редакции уже вшиты открытые модули NVIDIA 620-open и настроен Wayland.'
+            : 'Система готова к работе сразу после записи на флешку.';
+          document.getElementById('res-title').innerText = `✨ Ваш идеальный выбор: ${ed}`;
+          document.getElementById('res-desc').innerText = `Рекомендуемое окружение на экране входа: ${de}. ${extra}`;
+        }
+
+        const res = document.getElementById('quiz-res');
+        if (res) {
+          res.classList.remove('anim');
+          void res.offsetWidth;
+          res.classList.add('anim');
+        }
+
+        const activeT = localStorage.getItem('fos-theme');
+        if (typeof fixPixelSpaces === 'function' && (activeT === 't-undertale' || activeT === 't-deltarune')) {
+          fixPixelSpaces(true);
+        }
+      }
+    };
+
+    const prevApp3 = window.applyLang;
+    window.applyLang = function(lang) {
+      if (prevApp3) prevApp3(lang);
+      setTimeout(() => {
+        const selUi = document.querySelector('.quiz-opts[data-q="ui"] .q-btn.sel');
+        if (selUi && window.ans && window.ans.gpu && window.ans.use && window.ans.ui) {
+          window.pick(selUi, 'ui', window.ans.ui);
+        }
+      }, 250);
+    };
+  })();
 </script>
 </body>
 </html>
