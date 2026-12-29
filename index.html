@@ -1159,6 +1159,57 @@ body.t-deltarune * {
     };
 
     if (localStorage.getItem('lang') === 'en') window.applyLang('en');
+          (function() {
+    const extraDict = {
+      "Редакция Ubuntu 26.04 LTS": "Ubuntu 26.04 LTS Edition",
+      "Редакция Fedora Silverblue": "Fedora Silverblue Edition",
+      "Классический дистрибутив с ядром 7.0.0-48-generic, нативным Chromium и открытыми модулями NVIDIA.": "Classic distribution with Kernel 7.0.0-48-generic, native Chromium, and open NVIDIA modules.",
+      "Атомарный неизменяемый дистрибутив с rpm-ostree, Btrfs и безопасным откатом обновлений.": "Atomic immutable distribution with rpm-ostree, Btrfs, and safe update rollbacks.",
+      "Размер: ~4.8 ГБ • Формат: ISO (x86_64)": "Size: ~4.8 GB • Format: ISO (x86_64)",
+      "Размер: ~4.2 ГБ • Формат: ISO (x86_64)": "Size: ~4.2 GB • Format: ISO (x86_64)",
+      "GNOME Wayland — чистый рабочий стол с Extension Manager и GNOME Tweaks": "GNOME Wayland — clean desktop with Extension Manager and GNOME Tweaks",
+      "KDE Plasma — классический интерфейс с Dolphin, Konsole и гибкой настройкой": "KDE Plasma — classic interface with Dolphin, Konsole, and deep customization",
+      "Hyprland — динамический тайлинг с анимациями, fastfetch и btop": "Hyprland — dynamic tiling with animations, fastfetch, and btop",
+      "Niri + DankMaterialShell — скроллируемый тайлинг и современная панель": "Niri + DankMaterialShell — scrollable tiling and modern shell",
+      "Добро пожаловать в интерактивную консоль frozenOS NEXT 20.12.26 LTS! Введите 'help' или кликните по команде снизу.": "Welcome to the interactive frozenOS NEXT 20.12.26 LTS console! Type 'help' or click a command below.",
+      "❄️ Арктика": "❄️ Arctic",
+      "🔮 Киберпанк": "🔮 Cyberpunk",
+      "🧪 Матрица": "🧪 Matrix",
+      "🌅 Закат": "🌅 Sunset",
+      "frozenOS NEXT • Кастомный дистрибутив Linux • Автор:": "frozenOS NEXT • Custom Linux Distribution • Author:"
+    };
+
+    const prevApply = window.applyLang;
+    window.applyLang = function(lang) {
+      if (prevApply) prevApply(lang);
+
+      const walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT, null, false);
+      let node;
+      while ((node = walker.nextNode())) {
+        const tag = node.parentElement ? node.parentElement.tagName : '';
+        if (['SCRIPT', 'STYLE', 'TEXTAREA', 'INPUT', 'CODE', 'PRE'].includes(tag)) continue;
+        const clean = node.nodeValue.replace(/[\s\u2003\u2002]+/g, ' ').trim();
+        if (!clean) continue;
+
+        if (lang === 'en') {
+          if (!node._ru2) node._ru2 = clean;
+          if (extraDict[clean]) {
+            node.nodeValue = node.nodeValue.replace(node.nodeValue.trim(), extraDict[clean]);
+          }
+        } else if (node._ru2) {
+          node.nodeValue = node.nodeValue.replace(node.nodeValue.trim(), node._ru2);
+        }
+      }
+
+      const activeT = localStorage.getItem('fos-theme');
+      if (typeof fixPixelSpaces === 'function' && (activeT === 't-undertale' || activeT === 't-deltarune')) {
+        fixPixelSpaces(true);
+      }
+    };
+
+    if (localStorage.getItem('lang') === 'en') {
+      window.applyLang('en');
+    }
   })();
 </script>
 </body>
