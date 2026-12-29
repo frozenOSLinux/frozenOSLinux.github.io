@@ -1041,6 +1041,125 @@ body.t-deltarune * {
     }
     if (prevExec2) prevExec2(raw);
   };
+      (function() {
+    const exactDict = {
+      "Окружения": "Environments", "Состав": "Features", "Характеристики": "Specs", "Скачать": "Download",
+      "Релиз 20.12.26 LTS • Редакции Ubuntu и Fedora Silverblue": "Release 20.12.26 LTS • Ubuntu & Fedora Silverblue Editions",
+      "Четыре окружения.": "Four environments.", "Готовность к работе офлайн.": "Ready to work offline.",
+      "Кастомный дистрибутив Linux в двух редакциях — классической на базе Ubuntu 26.04 LTS и атомарной на базе Fedora Silverblue. Драйверы NVIDIA/AMD и полезный софт из коробки.": "Custom Linux distribution in two editions — classic Ubuntu 26.04 LTS and atomic Fedora Silverblue. NVIDIA/AMD drivers and essential tools out of the box.",
+      "⬇️ Выбрать и скачать ISO": "⬇️ Choose & Download ISO", "Сравнить редакции": "Compare Editions",
+      "Выбор окружения на экране входа": "Choose your environment at login",
+      "Переключайтесь между классическими рабочими столами и тайлинговыми Wayland-композиторами через шестерёнку на экране входа.": "Switch between classic desktops and tiling Wayland compositors via the gear icon on the login screen.",
+      "Современная рабочая среда с менеджером расширений (Extension Manager) и GNOME Tweaks.": "Modern desktop environment with Extension Manager and GNOME Tweaks.",
+      "Гибкий рабочий стол с файловым менеджером Dolphin, терминалом Konsole и полной кастомизацией.": "Flexible desktop with Dolphin file manager, Konsole terminal, and full customization.",
+      "Динамический тайлинговый Wayland-композитор с плавными анимациями, Wayland и порталами.": "Dynamic tiling Wayland compositor with smooth animations, Wayland, and portals.",
+      "Скроллируемый тайлинговый композитор Niri в связке с современной оболочкой DankMaterialShell.": "Scrollable tiling compositor Niri paired with the modern DankMaterialShell.",
+      "Что вшито в сборку": "What's inside the build",
+      "Обе редакции настроены для мгновенного старта без подключения к интернету.": "Both editions are configured for instant startup without an internet connection.",
+      "🎮 Оборудование и графика": "🎮 Hardware & Graphics", "🌐 Нативный софт без лишнего": "🌐 Native Software, No Bloat",
+      "🛠️ Системные утилиты": "🛠️ System Utilities", "📦 Универсальные форматы": "📦 Universal App Formats",
+      "🖥️ Интеграция с VMware": "🖥️ VMware Integration", "🔊 Звук и мультимедиа": "🔊 Audio & Multimedia",
+      "Современный звуковой сервер PipeWire с полной совместимостью с PulseAudio и минимальной задержкой.": "Modern PipeWire audio server with full PulseAudio compatibility and low latency.",
+      "Характеристики редакций": "Edition Specifications",
+      "Техническое сравнение двух образов frozenOS NEXT 20.12.26 LTS.": "Technical comparison of the two frozenOS NEXT 20.12.26 LTS images.",
+      "Параметр": "Parameter", "База и ядро": "Base & Kernel", "Тип системы": "System Type",
+      "Классическая (изменяемая, apt)": "Classic (mutable, apt)", "Атомарная (неизменяемая, rpm-ostree)": "Atomic (immutable, rpm-ostree)",
+      "Файловая система": "Filesystem", "Браузер по умолчанию": "Default Browser", "Рабочие окружения": "Desktop Environments",
+      "Попробуйте систему в живом терминале": "Try the system in a live terminal",
+      "Подбор редакции за 10 секунд": "Find your edition in 10 seconds",
+      "Ответьте на 3 вопроса, и система подскажет идеальную версию frozenOS NEXT и рабочее окружение.": "Answer 3 questions and get the ideal frozenOS NEXT edition and desktop environment.",
+      "1. Какая видеокарта стоит в вашем ПК или ноутбуке?": "1. What GPU is installed in your PC or laptop?",
+      "Виртуальная машина (VMware)": "Virtual Machine (VMware)",
+      "2. Как вы планируете использовать систему?": "2. How do you plan to use the system?",
+      "Максимальная стабильность и привычный софт": "Maximum stability and familiar software",
+      "Неубиваемая система с откатом обновлений": "Unbreakable system with update rollbacks",
+      "3. Какой стиль интерфейса вам ближе?": "3. Which interface style do you prefer?",
+      "Классический рабочий стол с панелью и окнами": "Classic desktop with panel and windows",
+      "Быстрый тайлинг с клавиатуры (без лишних кликов)": "Fast keyboard-driven tiling (no extra clicks)",
+      "Перейти к скачиванию ⬇️": "Go to Downloads ⬇️",
+      "Как записать и запустить": "How to flash & boot",
+      "Краткая инструкция для установки на реальное железо или теста в виртуальной машине.": "Quick guide for installing on bare metal or testing in a virtual machine.",
+      "💾 Запись на флешку (от 8 ГБ)": "💾 Flash to USB (8 GB+)", "🖥️ Запуск в VMware / VirtualBox": "🖥️ Boot in VMware / VirtualBox",
+      "Шпаргалка по управлению": "Quick Controls & Cheatsheet",
+      "Базовые сочетания клавиш и команды для быстрого старта после входа в систему.": "Basic shortcuts and commands for a quick start after logging in.",
+      "⌨️ Hyprland и Niri + DMS": "⌨️ Hyprland & Niri + DMS", "Открыть терминал": "Open terminal",
+      "Меню приложений / DMS": "App menu / DMS", "Закрыть активное окно": "Close active window",
+      "Переключить рабочее место": "Switch workspace", "⚛️ Команды Fedora Silverblue": "⚛️ Fedora Silverblue Commands",
+      "Обновить систему": "Upgrade system", "Откатить обновление": "Rollback update",
+      "Поставить программу": "Install app", "Контейнер для утилит": "Utility container",
+      "Галерея окружений": "Environment Gallery",
+      "Переключайте вкладки, чтобы посмотреть внешний вид каждого рабочего стола.": "Switch tabs to preview each desktop environment.",
+      "Пост-установка (при наличии сети)": "Post-Install (when online)",
+      "Если подключили интернет, выполните одну команду в терминале для быстрой установки игр и софта (Steam, Discord, OBS, кодеки):": "Once online, run a single command in the terminal to quickly install games and apps (Steam, Discord, OBS, codecs):",
+      "⚡ Скрипт быстрой донастройки": "⚡ Quick Setup Script",
+      "История изменений и обратная связь": "Changelog & Feedback", "📋 Релиз 20.12.26 LTS": "📋 Release 20.12.26 LTS",
+      "💬 Сообщить о баге или предложить идею": "💬 Report a Bug or Suggest an Idea",
+      "Нашли проблему на своём железе, хотите предложить пакеты или задать вопрос? Напишите напрямую в Telegram или откройте Issue на GitHub.": "Found an issue on your hardware, want to suggest packages, or have a question? Message directly on Telegram or open a GitHub Issue.",
+      "Открыть GitHub Issues": "Open GitHub Issues", "Скачать frozenOS NEXT": "Download frozenOS NEXT",
+      "Выберите подходящую редакцию. Оба образа включают все 4 окружения рабочего стола.": "Choose the right edition. Both images include all 4 desktop environments.",
+      "⬇️ Скачать Ubuntu Edition": "⬇️ Download Ubuntu Edition", "⬇️ Скачать Silverblue Edition": "⬇️ Download Silverblue Edition",
+      "Копировать": "Copy"
+    };
+            const htmlDict = [
+      ["Вшиты открытые модули ядра NVIDIA", "Includes NVIDIA Open Kernel Modules (<code>620-open</code> with <code>modeset=1</code> & <code>fbdev=1</code>), AMD microcode, and Mesa/Vulkan stack."],
+      ["В редакции Ubuntu вырезаны Snap-версия", "Ubuntu edition strips Firefox Snap and LibreOffice, replacing them with native <code>.deb</code> Chromium."],
+      ["Предустановлены", "Pre-installed <code>btop</code>, <code>fastfetch</code>, <code>ncdu</code>, GParted, Timeshift, and GDebi. Full archive (7z, RAR) and filesystem (NTFS, exFAT) support."],
+      ["Из коробки настроена поддержка", "Out-of-the-box support for <strong>Flatpak</strong> (Flathub) and <strong>AppImage</strong> (<code>libfuse2</code>) to run any modern apps."],
+      ["Вшит пакет", "Includes <code>open-vm-tools-desktop</code> — shared clipboard, auto-resize, and 3D acceleration work immediately."],
+      ["Нажмите на быструю команду ниже", "Click a quick command below or type your own (<code>help</code>, <code>fastfetch</code>, <code>uname -a</code>, <code>gpu</code>, <code>clear</code>):"],
+      ["Ventoy (рекомендуется):", "<strong>Ventoy (recommended):</strong> install Ventoy on your USB drive and simply copy both <code>.iso</code> files onto it."],
+      ["Rufus / BalenaEtcher:", "<strong>Rufus / BalenaEtcher:</strong> select the image and click Start (in Rufus, choose <em>ISO Image</em> or <em>DD</em> mode when prompted)."],
+      ["Выделите от", "Allocate at least <strong>4–6 GB RAM</strong> and <strong>25 GB+</strong> disk space."],
+      ["Обязательно включите", "Be sure to enable <strong>3D acceleration</strong> (<em>Accelerate 3D graphics</em>) in VM display settings, otherwise Hyprland and Niri Wayland sessions will not start."],
+      ["Выпущены две редакции:", "• Released two editions: Ubuntu 26.04 LTS & Fedora Silverblue.<br>• Bundled 4 environments (GNOME, KDE, Hyprland, Niri + DMS).<br>• Integrated NVIDIA 620-open modules & AMD microcode.<br>• Removed Firefox Snap & LibreOffice, added native Chromium."]
+    ];
+
+    window.applyLang = function(lang) {
+      const btn = document.getElementById('lang-btn');
+      if (btn) btn.innerText = lang === 'ru' ? 'EN' : 'RU';
+      document.documentElement.lang = lang;
+
+      document.querySelectorAll('p').forEach(p => {
+        const cleanTxt = p.innerText.replace(/[\s\u2003\u2002]+/g, ' ').trim();
+        if (lang === 'en') {
+          if (!p.dataset.ruHtml) p.dataset.ruHtml = p.innerHTML;
+          for (const [prefix, enHtml] of htmlDict) {
+            if (cleanTxt.startsWith(prefix)) { p.innerHTML = enHtml; break; }
+          }
+        } else if (p.dataset.ruHtml) {
+          p.innerHTML = p.dataset.ruHtml;
+        }
+      });
+
+      const walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT, null, false);
+      let node;
+      while ((node = walker.nextNode())) {
+        const tag = node.parentElement ? node.parentElement.tagName : '';
+        if (['SCRIPT', 'STYLE', 'TEXTAREA', 'INPUT', 'CODE', 'PRE'].includes(tag)) continue;
+        const clean = node.nodeValue.replace(/[\s\u2003\u2002]+/g, ' ').trim();
+        if (!clean) continue;
+
+        if (lang === 'en') {
+          if (!node._ru) node._ru = clean;
+          if (exactDict[clean]) node.nodeValue = node.nodeValue.replace(node.nodeValue.trim(), exactDict[clean]);
+        } else if (node._ru) {
+          node.nodeValue = node.nodeValue.replace(node.nodeValue.trim(), node._ru);
+        }
+      }
+
+      const activeT = localStorage.getItem('fos-theme');
+      if (typeof fixPixelSpaces === 'function' && (activeT === 't-undertale' || activeT === 't-deltarune')) {
+        fixPixelSpaces(true);
+      }
+      localStorage.setItem('lang', lang);
+    };
+
+    window.toggleLang = function() {
+      window.applyLang((localStorage.getItem('lang') || 'ru') === 'ru' ? 'en' : 'ru');
+    };
+
+    if (localStorage.getItem('lang') === 'en') window.applyLang('en');
+  })();
 </script>
 </body>
 </html>
